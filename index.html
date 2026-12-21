@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>2027 하얼빈 3박 4일 여행 안내</title>
+  <title>하얼빈 3박 4일 여행</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -28,28 +30,19 @@
     };
   </script>
   <style>
-    :root {
-      color-scheme: light;
-    }
+    :root { color-scheme: light; }
     html, body {
       background-color: #f2f5fa;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .safe-pb {
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.35rem);
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-pb { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.35rem); }
     .card-surface {
       background: #ffffff;
-      border: 1px solid rgba(203, 213, 225, 0.75);
+      border: 1px solid rgba(203, 213, 225, 0.78);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .tab-btn-active {
@@ -62,77 +55,67 @@
       color: #1546a0;
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-in {
-      animation: fadeSlideUp 0.18s ease-out both;
-    }
+    .animate-in { animation: fadeSlideUp 0.16s ease-out both; }
   </style>
 </head>
 <body class="min-h-screen font-sans antialiased pb-24 md:pb-12">
 
-  <!-- Top Header -->
+  <!-- Compact Mobile-First Header -->
   <header class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-400/20 border border-sky-300/30 text-sky-200 shrink-0" aria-hidden="true">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="2" x2="12" y2="22"></line>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-                <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
-              </svg>
-            </span>
-            <h1 id="headerTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight cursor-pointer select-none truncate" title="5번 빠르게 탭하면 시트 연동 설정이 열립니다">
-              하얼빈 3박 4일 여행 안내
-            </h1>
-            <span id="ddayBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-400/20 text-sky-100 border border-sky-300/30 whitespace-nowrap">
-              2027.01.12~15
-            </span>
-          </div>
-          <p id="headerSubtitle" class="mt-1.5 text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-            <span>성인 남성 3인 (객실 2개)</span>
-            <span class="text-slate-500">·</span>
-            <span>루자 네오 시 제1병원점</span>
-          </p>
+    <div class="max-w-2xl mx-auto px-3.5 sm:px-5 py-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-400/20 border border-sky-300/30 text-sky-200 shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+            </svg>
+          </span>
+          <h1 id="headerTitle" class="text-[19px] sm:text-xl font-extrabold tracking-tight cursor-pointer select-none truncate" title="5번 빠르게 탭하면 시트 연동 설정이 열립니다">
+            하얼빈 3박 4일 여행
+          </h1>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="openPhraseBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 text-xs font-semibold text-white border border-white/15 transition">
+          <button type="button" id="openPhraseBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 text-xs font-bold text-white border border-white/15 transition">
             <svg class="w-3.5 h-3.5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             </svg>
-            <span class="hidden sm:inline">현지 보여주기</span>
-            <span class="sm:hidden">중국어</span>
+            <span>중국어</span>
           </button>
-          <button type="button" id="openSyncBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 text-xs font-medium text-slate-200 border border-white/15 transition" title="구글 시트 연동 상태 및 설정">
-            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="syncLabel" class="hidden sm:inline">시트 연동</span>
+          <button type="button" id="openSyncBtn" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 border border-white/15 transition" title="구글 시트 연동 설정" aria-label="구글 시트 연동 설정">
+            <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           </button>
         </div>
       </div>
 
-      <!-- Compact Trip Quick Strip -->
-      <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-        <div class="rounded-xl bg-white/10 border border-white/10 px-3 py-2 flex items-center gap-2.5">
-          <span class="text-sky-300 shrink-0" aria-hidden="true">✈️</span>
-          <div class="min-w-0">
-            <div class="text-[11px] text-slate-300 font-medium">항공편 (중국남방항공 직항 · 시차 -1h)</div>
-            <div id="flightSummaryText" class="font-semibold text-white truncate">1/12 13:50 ICN→15:10 HRB · 1/15 16:15 HRB→19:30 ICN</div>
-          </div>
-        </div>
-        <button type="button" id="copyHotelHeaderBtn" class="text-left rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 px-3 py-2 flex items-center justify-between gap-2 transition">
+      <!-- Only Flight & Hotel Quick Cards -->
+      <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" id="openFlightBtn" class="text-left rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 border border-white/15 px-3 py-2.5 flex items-center justify-between gap-2 transition">
           <div class="min-w-0 flex items-center gap-2.5">
-            <span class="text-sky-300 shrink-0" aria-hidden="true">🏨</span>
+            <span class="text-base shrink-0" aria-hidden="true">✈️</span>
             <div class="min-w-0">
-              <div class="text-[11px] text-slate-300 font-medium">숙소 (탭하여 택시용 중문명 복사)</div>
-              <div class="font-semibold text-white truncate">如家酒店·neo(哈尔滨中央大街市第一医院店)</div>
+              <div class="text-[11px] text-slate-300 font-medium">항공편 · 중국남방항공 직항</div>
+              <div class="text-xs sm:text-[13px] font-bold text-white truncate">1/12 출국 · 1/15 귀국</div>
             </div>
           </div>
-          <span class="text-[11px] px-2 py-0.5 rounded-lg bg-sky-400/20 text-sky-100 font-semibold shrink-0">복사</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-lg bg-sky-400/20 text-sky-100 font-bold shrink-0">상세 ›</span>
+        </button>
+
+        <button type="button" id="copyHotelHeaderBtn" class="text-left rounded-xl bg-white/10 hover:bg-white/15 active:bg-white/20 border border-white/15 px-3 py-2.5 flex items-center justify-between gap-2 transition">
+          <div class="min-w-0 flex items-center gap-2.5">
+            <span class="text-base shrink-0" aria-hidden="true">🏨</span>
+            <div class="min-w-0">
+              <div class="text-[11px] text-slate-300 font-medium">숙소 · 루자 네오 시 제1병원점</div>
+              <div class="text-xs sm:text-[13px] font-bold text-white truncate">如家酒店·neo(哈尔滨中央大街市第一医院店)</div>
+            </div>
+          </div>
+          <span class="text-[11px] px-2 py-0.5 rounded-lg bg-sky-400/20 text-sky-100 font-bold shrink-0">복사</span>
         </button>
       </div>
     </div>
@@ -140,18 +123,18 @@
 
   <!-- Desktop Top Tab Bar -->
   <nav class="hidden md:block sticky top-0 z-30 bg-[#f2f5fa]/95 backdrop-blur border-b border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-6 py-2.5">
+    <div class="max-w-2xl mx-auto px-5 py-2">
       <div class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-200/80" role="tablist">
-        <button type="button" data-tab="schedule" class="desktop-tab py-2 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+        <button type="button" data-tab="schedule" class="desktop-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
           <span>🗓️</span><span>일정표</span>
         </button>
-        <button type="button" data-tab="tickets" class="desktop-tab py-2 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+        <button type="button" data-tab="tickets" class="desktop-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
           <span>🎫</span><span>티켓·준비</span>
         </button>
-        <button type="button" data-tab="food" class="desktop-tab py-2 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+        <button type="button" data-tab="food" class="desktop-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
           <span>🍽️</span><span>맛집·배달</span>
         </button>
-        <button type="button" data-tab="stay" class="desktop-tab py-2 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+        <button type="button" data-tab="stay" class="desktop-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
           <span>✅</span><span>숙소·체크</span>
         </button>
       </div>
@@ -159,17 +142,15 @@
   </nav>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5">
+  <main class="max-w-2xl mx-auto px-3.5 sm:px-5 pt-3.5">
     <div id="tabContent" class="animate-in"></div>
 
-    <!-- Footer -->
-    <footer class="mt-8 pt-4 border-t border-slate-200/80 text-center text-xs text-slate-500 space-y-1">
-      <p>구글 시트 연동 여행 가이드 · 체크 내역은 이 기기에 자동 저장됩니다.</p>
-      <p id="footerSyncInfo" class="text-[11px] text-slate-400">마지막 동기화: 기본 스냅샷 로드됨</p>
+    <footer class="mt-7 pt-3.5 border-t border-slate-200/80 text-center text-[11px] text-slate-400 space-y-0.5">
+      <p id="footerSyncInfo">구글 시트 연동 준비됨</p>
     </footer>
   </main>
 
-  <!-- Mobile Bottom Tab Bar (Compact & comfortable touch target, no red badge) -->
+  <!-- Mobile Bottom Tab Bar -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200/90 shadow-[0_-2px_10px_rgba(15,23,42,0.06)]">
     <div class="grid grid-cols-4 gap-1 px-2 pt-1.5 safe-pb" role="tablist">
       <button type="button" data-tab="schedule" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-500">
@@ -206,18 +187,34 @@
     </div>
   </nav>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200">
-    <div id="toastText" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
+    <div id="toastText" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg whitespace-nowrap max-w-[90vw] truncate"></div>
   </div>
 
-  <!-- Show-to-Staff / Quick Chinese Phrase Modal -->
-  <div id="phraseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+  <!-- Flight Info Boarding-Pass Modal -->
+  <div id="flightModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <h2 class="text-base font-extrabold text-slate-900">현지 보여주기 · 필수 중국어</h2>
-          <p class="text-xs text-slate-500 mt-0.5">택시 기사님·식당 직원에게 화면을 바로 보여주거나 복사하세요</p>
+          <div class="text-[11px] text-sky-300 font-bold">CHINA SOUTHERN · 직항 (시차 -1시간)</div>
+          <h2 class="text-base font-extrabold mt-0.5">✈️ 항공편 및 공항 이동 안내</h2>
+        </div>
+        <button type="button" id="closeFlightModal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="flightModalBody" class="p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Show-to-Staff / Sheet-Synced Chinese Phrase Modal -->
+  <div id="phraseModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between z-10">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">실전 중국어 · 현지 보여주기</h2>
+          <p class="text-[11px] text-slate-500 mt-0.5">구글 시트 <strong class="text-navy-800">실전 중국어</strong> 탭과 실시간 연동됩니다</p>
         </div>
         <button type="button" id="closePhraseModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -227,31 +224,31 @@
     </div>
   </div>
 
-  <!-- Google Sheet Sync & Settings Modal -->
-  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+  <!-- Google Sheet Sync Modal -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
           <h2 class="text-base font-extrabold text-slate-900">구글 시트 연동 설정</h2>
-          <p class="text-xs text-slate-500 mt-0.5">시트를 수정하면 이 페이지에 자동으로 반영됩니다</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">시트 5개 탭(일정·티켓·맛집·숙소·실전 중국어) 자동 동기화</p>
         </div>
         <button type="button" id="closeSyncModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <div class="p-5 space-y-4 text-sm">
-        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-500">동기화 상태</span>
             <span id="modalSyncStatus" class="text-xs font-bold text-emerald-700">연결 대기</span>
           </div>
           <div class="text-xs text-slate-600 leading-relaxed">
-            구글 시트 우측 상단 <strong>공유 → 링크가 있는 모든 사용자(뷰어)</strong>로 설정되어 있으면 실시간으로 4개 탭을 불러옵니다.
+            시트가 <strong>링크가 있는 모든 사용자(뷰어)</strong>로 공유되어 있으면 수정 사항이 바로 반영됩니다.
           </div>
         </div>
 
         <div>
-          <label for="sheetIdInput" class="block text-xs font-bold text-slate-700 mb-1.5">연결된 구글 시트 ID (또는 전체 URL)</label>
+          <label for="sheetIdInput" class="block text-xs font-bold text-slate-700 mb-1.5">연결된 구글 시트 ID (또는 URL)</label>
           <input id="sheetIdInput" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-700" placeholder="구글 시트 ID 또는 URL 입력" />
         </div>
 
@@ -265,12 +262,8 @@
         </div>
 
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-          <button type="button" id="copyShareUrlBtn" class="text-navy-700 hover:underline font-semibold">
-            ?sheet= 전용 링크 복사
-          </button>
-          <button type="button" id="resetDefaultSheetBtn" class="text-slate-500 hover:text-slate-800">
-            기본 시트로 복원
-          </button>
+          <button type="button" id="copyShareUrlBtn" class="text-navy-700 hover:underline font-semibold">?sheet= 전용 링크 복사</button>
+          <button type="button" id="resetDefaultSheetBtn" class="text-slate-500 hover:text-slate-800">기본 시트로 복원</button>
         </div>
       </div>
     </div>
@@ -1201,7 +1194,7 @@
   ]
 };
 
-    const QUICK_PHRASES = [
+    const DEFAULT_PHRASES = [
       {
         tag: '차량·숙소',
         label: '큰길 정문 정차 요청 (캐리어 3개)',
@@ -1270,10 +1263,11 @@
 
     const state = {
       sheetId: DEFAULT_SHEET_ID,
-      data: deepClone(SNAPSHOT_DATA),
+      data: Object.assign(deepClone(SNAPSHOT_DATA), { phrases: deepClone(DEFAULT_PHRASES) }),
       activeTab: 'schedule',
-      scheduleDay: '전체',
+      scheduleDay: 'Day 1',
       scheduleQuery: '',
+      daySummaryOpen: false,
       ticketFilter: '전체',
       ticketQuery: '',
       foodFilter: '전체',
@@ -1281,46 +1275,33 @@
       checkFilter: '전체',
       checkDoneMap: {},
       ddayDoneMap: {},
+      expanded: {}, // key -> boolean for progressive disclosure
       hotelRationaleOpen: false,
-      syncStatus: 'snapshot', // 'loading' | 'live' | 'snapshot' | 'error'
+      syncStatus: 'snapshot',
       lastSyncedAt: '',
       titleTapCount: 0,
       titleTapTimer: null
     };
 
-    function deepClone(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
+    function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     function escapeHtml(str) {
       return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function safeStorageGet(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
     }
-
     function safeStorageSet(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
     function extractSheetId(input) {
       const trimmed = String(input || '').trim();
       const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (match) return match[1];
-      return trimmed || DEFAULT_SHEET_ID;
+      return match ? match[1] : (trimmed || DEFAULT_SHEET_ID);
     }
 
     function initFromUrlAndCache() {
@@ -1329,22 +1310,21 @@
       const savedSheet = safeStorageGet('harbin_sheet_id', null);
       state.sheetId = extractSheetId(paramSheet || savedSheet || DEFAULT_SHEET_ID);
 
-      // Load cached sheet data if available for instant zero-flicker render
-      const cached = safeStorageGet('harbin_cache_' + state.sheetId, null);
+      const cached = safeStorageGet('harbin_cache_v2_' + state.sheetId, null);
       if (cached && cached.data && cached.data.schedule && cached.data.schedule.length > 0) {
         state.data = cached.data;
+        if (!state.data.phrases || state.data.phrases.length === 0) {
+          state.data.phrases = deepClone(DEFAULT_PHRASES);
+        }
         state.lastSyncedAt = cached.savedAt || '';
       }
 
-      // Load checklist & D-Day progress
       const savedChecks = safeStorageGet('harbin_checks_' + state.sheetId, null);
       if (savedChecks) {
         state.checkDoneMap = savedChecks;
       } else {
         const initMap = {};
-        (state.data.checklist || []).forEach((item) => {
-          if (item.defaultDone) initMap[item.id] = true;
-        });
+        (state.data.checklist || []).forEach((item) => { if (item.defaultDone) initMap[item.id] = true; });
         state.checkDoneMap = initMap;
       }
       state.ddayDoneMap = safeStorageGet('harbin_dday_' + state.sheetId, {});
@@ -1361,7 +1341,7 @@
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2200);
+      }, 2100);
     }
 
     function copyText(text, label) {
@@ -1388,30 +1368,12 @@
         document.body.removeChild(ta);
         onDone();
       } catch (e) {
-        showToast('복사에 실패했습니다. 길게 눌러 복사해 주세요.');
-      }
-    }
-
-    function updateDdayBadge() {
-      const badge = document.getElementById('ddayBadge');
-      if (!badge) return;
-      const start = new Date('2027-01-12T00:00:00+09:00');
-      const end = new Date('2027-01-15T23:59:59+09:00');
-      const now = new Date();
-      const diffDays = Math.ceil((start.setHours(0,0,0,0) - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86400000);
-      if (diffDays > 0) {
-        badge.textContent = `D-${diffDays} · 2027.01.12~15`;
-      } else if (now <= end) {
-        const dayNum = Math.min(4, Math.max(1, Math.abs(diffDays) + 1));
-        badge.textContent = `여행 Day ${dayNum} 진행 중`;
-      } else {
-        badge.textContent = '2027.01.12~15';
+        showToast('길게 눌러 복사해 주세요.');
       }
     }
 
     function updateSyncIndicators() {
       const dot = document.getElementById('syncDot');
-      const label = document.getElementById('syncLabel');
       const modalStatus = document.getElementById('modalSyncStatus');
       const footer = document.getElementById('footerSyncInfo');
       const openLink = document.getElementById('openSheetLink');
@@ -1421,23 +1383,20 @@
       if (input && document.activeElement !== input) input.value = state.sheetId;
 
       if (state.syncStatus === 'loading') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        label.textContent = '동기화 중';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
         if (modalStatus) { modalStatus.textContent = '구글 시트 불러오는 중...'; modalStatus.className = 'text-xs font-bold text-amber-600'; }
       } else if (state.syncStatus === 'live') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.textContent = '실시간 연동';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
         if (modalStatus) { modalStatus.textContent = '실시간 동기화 완료'; modalStatus.className = 'text-xs font-bold text-emerald-700'; }
-        if (footer) footer.textContent = `구글 시트 실시간 동기화 완료 (${state.lastSyncedAt})`;
+        if (footer) footer.textContent = `구글 시트 실시간 연동 완료 (${state.lastSyncedAt})`;
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
-        label.textContent = '스냅샷 모드';
-        if (modalStatus) { modalStatus.textContent = '내장/캐시 데이터 사용 중 (시트 공유 확인)'; modalStatus.className = 'text-xs font-bold text-sky-700'; }
-        if (footer) footer.textContent = state.lastSyncedAt ? `캐시 데이터 표시 중 (${state.lastSyncedAt})` : '내장 스냅샷 데이터 표시 중 (오프라인 지원)';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400';
+        if (modalStatus) { modalStatus.textContent = '스냅샷/캐시 사용 중 (시트 공유 확인)'; modalStatus.className = 'text-xs font-bold text-sky-700'; }
+        if (footer) footer.textContent = state.lastSyncedAt ? `캐시 데이터 표시 중 (${state.lastSyncedAt})` : '오프라인 지원 스냅샷 표시 중';
       }
     }
 
-    // ---- Google Sheets GViz Live Parser ----
+    // ---- Google Sheets GViz Live Parser (5 Tabs) ----
     function parseGvizResponse(text) {
       const start = text.indexOf('{');
       const end = text.lastIndexOf('}');
@@ -1461,20 +1420,22 @@
         const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timeout);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        return parseGvizResponse(text);
+        return parseGvizResponse(await res.text());
       } catch (err) {
         clearTimeout(timeout);
         throw err;
       }
     }
 
-    function parseAllSheetsFromGviz(rows1, rows2, rows3, rows4) {
-      const next = deepClone(SNAPSHOT_DATA);
+    function parseAllSheetsFromGviz(rows1, rows2, rows3, rows4, rows5) {
+      const next = Object.assign(deepClone(SNAPSHOT_DATA), { phrases: deepClone(DEFAULT_PHRASES) });
       const str = (row, idx) => (row && row[idx] != null ? String(row[idx]).trim() : '');
 
       // 1. 일정표 (3박4일)
       if (rows1 && rows1.length > 5) {
+        const flightRow = rows1.find((r) => str(r, 0).includes('항공편'));
+        if (flightRow && str(flightRow, 2)) next.meta.flight = str(flightRow, 2);
+
         const headerIdx = rows1.findIndex((r) => str(r, 0) === '일차' && str(r, 2) === '시간');
         if (headerIdx !== -1) {
           const parsedSchedule = [];
@@ -1482,15 +1443,8 @@
             const r = rows1[i];
             if (!str(r, 0) || !str(r, 4)) continue;
             parsedSchedule.push({
-              day: str(r, 0),
-              date: str(r, 1),
-              time: str(r, 2),
-              category: str(r, 3),
-              place: str(r, 4),
-              amap: str(r, 5),
-              transport: str(r, 6),
-              prep: str(r, 7),
-              tips: str(r, 8)
+              day: str(r, 0), date: str(r, 1), time: str(r, 2), category: str(r, 3),
+              place: str(r, 4), amap: str(r, 5), transport: str(r, 6), prep: str(r, 7), tips: str(r, 8)
             });
           }
           if (parsedSchedule.length > 0) next.schedule = parsedSchedule;
@@ -1508,13 +1462,8 @@
             const r = rows2[i];
             if (!str(r, 0) || !str(r, 1) || str(r, 0).startsWith('📋')) continue;
             parsedTickets.push({
-              category: str(r, 0),
-              target: str(r, 1),
-              cnName: str(r, 2),
-              price: str(r, 3),
-              booking: str(r, 4),
-              required: str(r, 5),
-              tips: str(r, 6)
+              category: str(r, 0), target: str(r, 1), cnName: str(r, 2), price: str(r, 3),
+              booking: str(r, 4), required: str(r, 5), tips: str(r, 6)
             });
           }
           if (parsedTickets.length > 0) next.tickets = parsedTickets;
@@ -1525,11 +1474,7 @@
             const r = rows2[i];
             if (!str(r, 0) || !str(r, 2)) continue;
             parsedDday.push({
-              stage: str(r, 0),
-              timing: str(r, 1),
-              action: str(r, 2),
-              detail: str(r, 3),
-              priority: str(r, 6) || '필수'
+              stage: str(r, 0), timing: str(r, 1), action: str(r, 2), detail: str(r, 3), priority: str(r, 6) || '필수'
             });
           }
           if (parsedDday.length > 0) next.ddayTimeline = parsedDday;
@@ -1548,13 +1493,8 @@
             const r = rows3[i];
             if (!str(r, 0) || !str(r, 1)) continue;
             parsedFoods.push({
-              category: str(r, 0),
-              name: str(r, 1),
-              cnQuery: str(r, 2),
-              area: str(r, 3),
-              menu: str(r, 4),
-              schedule: str(r, 5),
-              tips: str(r, 6)
+              category: str(r, 0), name: str(r, 1), cnQuery: str(r, 2), area: str(r, 3),
+              menu: str(r, 4), schedule: str(r, 5), tips: str(r, 6)
             });
           }
           if (parsedFoods.length > 0) next.foods = parsedFoods;
@@ -1573,19 +1513,11 @@
           const parsedEleme = [];
           for (let i = elemeIdx + 1; i < rows3.length; i++) {
             const r = rows3[i];
-            if (str(r, 0).startsWith('💡')) {
-              next.elemeNote = str(r, 0);
-              continue;
-            }
+            if (str(r, 0).startsWith('💡')) { next.elemeNote = str(r, 0); continue; }
             if (!str(r, 0) || !str(r, 1)) continue;
             parsedEleme.push({
-              rank: str(r, 0),
-              name: str(r, 1),
-              cnQuery: str(r, 2),
-              brand: str(r, 3),
-              reason: str(r, 4),
-              option: str(r, 5),
-              tips: str(r, 6)
+              rank: str(r, 0), name: str(r, 1), cnQuery: str(r, 2), brand: str(r, 3),
+              reason: str(r, 4), option: str(r, 5), tips: str(r, 6)
             });
           }
           if (parsedEleme.length > 0) next.elemeMenus = parsedEleme;
@@ -1605,14 +1537,31 @@
             parsedChk.push({
               id: 'chk-' + (i - chkIdx),
               defaultDone: rawDone === true || String(rawDone).toLowerCase() === 'true',
-              category: str(r, 1),
-              title: title,
-              detail: str(r, 3),
-              priority: str(r, 5) || '필수'
+              category: str(r, 1), title: title, detail: str(r, 3), priority: str(r, 5) || '필수'
             });
           }
           if (parsedChk.length > 0) next.checklist = parsedChk;
         }
+      }
+
+      // 5. 실전 중국어
+      if (rows5 && rows5.length > 0) {
+        const parsedPhrases = [];
+        for (let i = 0; i < rows5.length; i++) {
+          const r = rows5[i];
+          const c0 = str(r, 0), c1 = str(r, 1), c2 = str(r, 2);
+          if (!c2) continue;
+          if (c0 === '상황' && c1 === '제목') continue;
+          parsedPhrases.push({
+            tag: c0 || '실전',
+            label: c1 || '',
+            cn: c2,
+            pron: str(r, 3),
+            ko: str(r, 4),
+            note: str(r, 5)
+          });
+        }
+        if (parsedPhrases.length > 0) next.phrases = parsedPhrases;
       }
 
       return next;
@@ -1622,29 +1571,34 @@
       state.syncStatus = 'loading';
       updateSyncIndicators();
       try {
-        const [r1, r2, r3, r4] = await Promise.all([
+        const results = await Promise.allSettled([
           fetchSheetTab(state.sheetId, '일정표 (3박4일)'),
           fetchSheetTab(state.sheetId, '티켓·예매·사전준비 가이드'),
           fetchSheetTab(state.sheetId, '맛집·배달 가이드'),
-          fetchSheetTab(state.sheetId, '숙소·준비물·체크리스트')
+          fetchSheetTab(state.sheetId, '숙소·준비물·체크리스트'),
+          fetchSheetTab(state.sheetId, '실전 중국어')
         ]);
-        const updated = parseAllSheetsFromGviz(r1, r2, r3, r4);
+        const okCount = results.filter((r) => r.status === 'fulfilled').length;
+        if (okCount === 0) throw new Error('All tabs failed');
+
+        const [r1, r2, r3, r4, r5] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
+        const updated = parseAllSheetsFromGviz(r1, r2, r3, r4, r5);
         state.data = updated;
         const now = new Date();
         state.lastSyncedAt = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         state.syncStatus = 'live';
-        safeStorageSet('harbin_cache_' + state.sheetId, { data: updated, savedAt: state.lastSyncedAt });
+        safeStorageSet('harbin_cache_v2_' + state.sheetId, { data: updated, savedAt: state.lastSyncedAt });
         updateSyncIndicators();
         renderActiveTab();
-        if (!silent) showToast('구글 시트에서 최신 내용을 불러왔습니다!');
+        if (!silent) showToast('구글 시트 5개 탭을 최신으로 불러왔습니다!');
       } catch (err) {
         state.syncStatus = 'snapshot';
         updateSyncIndicators();
-        if (!silent) showToast('시트에 연결할 수 없어 저장된 스냅샷을 표시합니다.');
+        if (!silent) showToast('시트 연결 불가 · 저장된 스냅샷을 표시합니다.');
       }
     }
 
-    // ---- Badge & Text Helpers ----
+    // ---- Styling & UI Helpers ----
     function getCategoryBadgeClass(cat) {
       const c = String(cat || '');
       if (c.includes('하이라이트')) return 'bg-indigo-100 text-indigo-800 border-indigo-200';
@@ -1653,7 +1607,6 @@
       if (c.includes('쇼핑') || c.includes('시장') || c.includes('명물')) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
       if (c.includes('야경') || c.includes('역사') || c.includes('거리') || c.includes('명소')) return 'bg-violet-100 text-violet-800 border-violet-200';
       if (c.includes('휴식') || c.includes('간식') || c.includes('디저트')) return 'bg-teal-100 text-teal-800 border-teal-200';
-      if (c.includes('대체') || c.includes('참고')) return 'bg-slate-100 text-slate-700 border-slate-200';
       return 'bg-slate-100 text-slate-700 border-slate-200';
     }
 
@@ -1664,8 +1617,7 @@
     }
 
     function formatHighlightedText(text) {
-      const escaped = escapeHtml(text || '');
-      return escaped
+      return escapeHtml(text || '')
         .replace(/(★[^\n]*)/g, '<span class="inline-block font-semibold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-md my-0.5">$1</span>')
         .replace(/\n/g, '<br />');
     }
@@ -1676,10 +1628,9 @@
       const oneLine = clean.replace(/\n+/g, ' ');
       return `
         <button type="button" data-copy="${escapeHtml(oneLine)}" data-copy-label="${escapeHtml(label)}"
-          class="copy-trigger inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-50 hover:text-navy-800 border border-slate-200 hover:border-sky-300 text-xs font-semibold text-slate-700 transition max-w-full">
-          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold shrink-0">${escapeHtml(label)}</span>
+          class="copy-trigger inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-sky-50 active:bg-sky-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition max-w-full">
           <span class="truncate">${escapeHtml(oneLine)}</span>
-          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3 h-3 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -1687,15 +1638,17 @@
       `;
     }
 
-    // ---- Tab 1: 일정표 ----
+    function isExpanded(key) { return !!state.expanded[key]; }
+
+    // ---- Tab 1: 일정표 (Mobile-First Compact Cards) ----
     function renderScheduleTab() {
-      const days = ['전체', 'Day 1', 'Day 2', 'Day 3', 'Day 4'];
+      const days = ['Day 1', 'Day 2', 'Day 3', 'Day 4', '전체'];
       const dayLabels = {
-        '전체': '전체 일정',
-        'Day 1': 'Day 1 (1/12 화)',
-        'Day 2': 'Day 2 (1/13 수)',
-        'Day 3': 'Day 3 (1/14 목)',
-        'Day 4': 'Day 4 (1/15 금)'
+        'Day 1': 'Day 1 (1/12)',
+        'Day 2': 'Day 2 (1/13)',
+        'Day 3': 'Day 3 (1/14)',
+        'Day 4': 'Day 4 (1/15)',
+        '전체': '전체'
       };
 
       const q = state.scheduleQuery.trim().toLowerCase();
@@ -1710,27 +1663,23 @@
         ? (state.data.meta.daySummaries || []).find((d) => d.day === state.scheduleDay)
         : null;
 
-      // Group by day
       const grouped = [];
-      items.forEach((item) => {
+      items.forEach((item, idx) => {
         let g = grouped.find((x) => x.day === item.day);
-        if (!g) {
-          g = { day: item.day, date: item.date, items: [] };
-          grouped.push(g);
-        }
-        g.items.push(item);
+        if (!g) { g = { day: item.day, date: item.date, items: [] }; grouped.push(g); }
+        g.items.push(Object.assign({ _k: `sch-${item.day}-${item.time}-${idx}` }, item));
       });
 
       return `
-        <section class="space-y-4">
-          <!-- Controls -->
-          <div class="card-surface rounded-2xl p-3.5 sm:p-4 space-y-3">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <section class="space-y-3">
+          <!-- Compact Filter & Search -->
+          <div class="card-surface rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               ${days.map((d) => `
                 <button type="button" data-schedule-day="${d}"
                   class="schedule-day-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border ${
                     state.scheduleDay === d
-                      ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
+                      ? 'bg-navy-900 text-white border-navy-900'
                       : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                   }">
                   ${dayLabels[d]}
@@ -1738,79 +1687,89 @@
               `).join('')}
             </div>
 
-            <div class="relative">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input id="scheduleSearchInput" type="search" value="${escapeHtml(state.scheduleQuery)}"
-                placeholder="일정, 장소, 간자체, 꿀팁 검색..."
-                class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700" />
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="scheduleSearchInput" type="search" value="${escapeHtml(state.scheduleQuery)}"
+                  placeholder="일정·장소·꿀팁 검색"
+                  class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-navy-700" />
+              </div>
+              ${activeDaySummary ? `
+                <button type="button" id="toggleDaySummaryBtn" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-bold text-navy-900 whitespace-nowrap shrink-0">
+                  동선 ${state.daySummaryOpen ? '▲' : '▼'}
+                </button>
+              ` : ''}
             </div>
 
-            ${activeDaySummary ? `
-              <div class="rounded-xl bg-sky-50/80 border border-sky-200/80 px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed">
-                <span class="font-extrabold text-navy-900 mr-1.5">🗺️ ${escapeHtml(activeDaySummary.label)} 동선</span>
-                <span>${escapeHtml(activeDaySummary.summary)}</span>
+            ${activeDaySummary && state.daySummaryOpen ? `
+              <div class="rounded-xl bg-sky-50/80 border border-sky-200/80 px-3 py-2 text-xs text-slate-700 leading-relaxed">
+                ${escapeHtml(activeDaySummary.summary)}
               </div>
-            ` : `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${(state.data.meta.daySummaries || []).map((ds) => `
-                  <button type="button" data-schedule-day="${escapeHtml(ds.day)}"
-                    class="schedule-day-btn text-left rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200/80 hover:border-sky-200 px-3 py-2 transition">
-                    <div class="text-xs font-extrabold text-navy-900">${escapeHtml(ds.label)}</div>
-                    <div class="text-[11px] text-slate-600 mt-0.5 line-clamp-2 leading-relaxed">${escapeHtml(ds.summary)}</div>
-                  </button>
-                `).join('')}
-              </div>
-            `}
+            ` : ''}
           </div>
 
-          <!-- Timeline List -->
+          <!-- Compact Timeline Cards -->
           ${grouped.length === 0 ? `
-            <div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500">
-              검색 조건에 맞는 일정이 없습니다.
-            </div>
+            <div class="card-surface rounded-2xl p-7 text-center text-xs text-slate-500">검색 조건에 맞는 일정이 없습니다.</div>
           ` : grouped.map((group) => `
-            <div class="space-y-2.5">
+            <div class="space-y-2">
               <div class="flex items-center justify-between px-1">
-                <h2 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-navy-900 text-white text-xs font-bold">${escapeHtml(group.day)}</span>
+                <h2 class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px]">${escapeHtml(group.day)}</span>
                   <span>${escapeHtml(group.date)}</span>
                 </h2>
-                <span class="text-xs font-semibold text-slate-400">${group.items.length}개 일정</span>
+                <span class="text-[11px] text-slate-400 font-semibold">${group.items.length}개 · 탭하여 팁 보기</span>
               </div>
 
-              <div class="space-y-2.5">
-                ${group.items.map((item) => `
-                  <article class="card-surface rounded-2xl p-4 hover:border-slate-300 transition">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-extrabold font-mono">${escapeHtml(item.time)}</span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
+              <div class="space-y-2">
+                ${group.items.map((item) => {
+                  const open = isExpanded(item._k);
+                  const hasStar = (item.prep || '').includes('★') || (item.tips || '').includes('★');
+                  const hasDetail = (item.prep && item.prep !== '—' && !item.prep.startsWith('—')) || !!item.tips;
+                  const copyHtml = renderCopyChip(item.amap, '고덕지도');
+                  return `
+                    <article class="card-surface rounded-2xl p-3.5 transition">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px] font-extrabold font-mono">${escapeHtml(item.time)}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(item.category)}">${escapeHtml(item.category)}</span>
+                          ${hasStar ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">★ 필수</span>` : ''}
+                        </div>
+                        ${item.transport && item.transport !== '—' ? `
+                          <span class="text-[10px] font-semibold text-slate-500 truncate max-w-[42%]">${escapeHtml(item.transport)}</span>
+                        ` : ''}
                       </div>
-                      ${item.transport && item.transport !== '—' ? `
-                        <span class="text-[11px] font-semibold text-slate-500 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/70">🚶 ${escapeHtml(item.transport)}</span>
+
+                      <div class="mt-2 flex items-start justify-between gap-2">
+                        <h3 class="text-[15px] font-extrabold text-slate-900 leading-snug">${escapeHtml(item.place)}</h3>
+                        ${hasDetail ? `
+                          <button type="button" data-toggle-key="${escapeHtml(item._k)}"
+                            class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0">
+                            ${open ? '접기 ▲' : '팁 ▼'}
+                          </button>
+                        ` : ''}
+                      </div>
+
+                      ${copyHtml ? `<div class="mt-2">${copyHtml}</div>` : ''}
+
+                      ${open && hasDetail ? `
+                        <div class="mt-2.5 pt-2.5 border-t border-slate-100 space-y-2 animate-in">
+                          ${item.prep && item.prep !== '—' && !item.prep.startsWith('—') ? `
+                            <div class="rounded-xl bg-amber-50/70 border border-amber-200/70 px-3 py-2 text-xs text-slate-800 leading-relaxed">
+                              <span class="font-bold text-amber-900 mr-1">🎫 준비·예약:</span>
+                              <span>${formatHighlightedText(item.prep)}</span>
+                            </div>
+                          ` : ''}
+                          ${item.tips ? `
+                            <p class="text-xs text-slate-600 leading-relaxed">${formatHighlightedText(item.tips)}</p>
+                          ` : ''}
+                        </div>
                       ` : ''}
-                    </div>
-
-                    <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(item.place)}</h3>
-
-                    ${renderCopyChip(item.amap, '고덕지도') ? `<div class="mt-2">${renderCopyChip(item.amap, '고덕지도')}</div>` : ''}
-
-                    ${item.prep && item.prep !== '—' && !item.prep.startsWith('—') ? `
-                      <div class="mt-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 px-3 py-2 text-xs text-slate-800 leading-relaxed">
-                        <span class="font-bold text-amber-900 mr-1">🎫 준비·예약:</span>
-                        <span>${formatHighlightedText(item.prep)}</span>
-                      </div>
-                    ` : ''}
-
-                    ${item.tips ? `
-                      <p class="mt-2.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                        ${formatHighlightedText(item.tips)}
-                      </p>
-                    ` : ''}
-                  </article>
-                `).join('')}
+                    </article>
+                  `;
+                }).join('')}
               </div>
             </div>
           `).join('')}
@@ -1818,13 +1777,13 @@
       `;
     }
 
-    // ---- Tab 2: 티켓·준비 ----
+    // ---- Tab 2: 티켓·준비 (Compact + Tap to Expand) ----
     function renderTicketsTab() {
-      const filters = ['전체', '명소', '교통·차량', '쇼핑·시장·식당', 'D-Day 타임라인'];
+      const filters = ['전체', '명소', '교통·차량', '쇼핑·시장·식당', 'D-Day'];
       const q = state.ticketQuery.trim().toLowerCase();
 
       const filteredTickets = (state.data.tickets || []).filter((t) => {
-        if (state.ticketFilter === 'D-Day 타임라인') return false;
+        if (state.ticketFilter === 'D-Day') return false;
         if (state.ticketFilter === '명소' && t.category !== '명소') return false;
         if (state.ticketFilter === '교통·차량' && !['대중교통', '차량이동'].includes(t.category)) return false;
         if (state.ticketFilter === '쇼핑·시장·식당' && !['방한쇼핑', '전통시장', '인기식당'].includes(t.category)) return false;
@@ -1833,16 +1792,16 @@
           .some((v) => String(v || '').toLowerCase().includes(q));
       });
 
-      const showDday = state.ticketFilter === '전체' || state.ticketFilter === 'D-Day 타임라인';
+      const showDday = state.ticketFilter === '전체' || state.ticketFilter === 'D-Day';
       const ddayList = (state.data.ddayTimeline || []).filter((d) => {
         if (!q) return true;
         return [d.stage, d.timing, d.action, d.detail].some((v) => String(v || '').toLowerCase().includes(q));
       });
 
       return `
-        <section class="space-y-4">
-          <div class="card-surface rounded-2xl p-3.5 sm:p-4 space-y-3">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <section class="space-y-3">
+          <div class="card-surface rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               ${filters.map((f) => `
                 <button type="button" data-ticket-filter="${f}"
                   class="ticket-filter-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border ${
@@ -1856,38 +1815,44 @@
             </div>
 
             <div class="relative">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
               <input id="ticketSearchInput" type="search" value="${escapeHtml(state.ticketQuery)}"
-                placeholder="티켓, 예매처, 요금, 여권, 지하철 검색..."
-                class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700" />
+                placeholder="티켓, 예매처, 여권, 지하철 검색"
+                class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-navy-700" />
             </div>
           </div>
 
           ${showDday && ddayList.length > 0 ? `
-            <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-extrabold text-navy-900 px-1">📋 D-Day별 사전 준비 타임라인</h2>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="space-y-2">
+              <h2 class="text-xs font-extrabold text-navy-900 px-1">📋 D-Day 준비 타임라인</h2>
+              <div class="space-y-2">
                 ${ddayList.map((d, idx) => {
                   const key = 'dday-' + idx;
                   const checked = !!state.ddayDoneMap[key];
+                  const open = isExpanded(key);
                   return `
-                    <div class="card-surface rounded-2xl p-4 transition ${checked ? 'opacity-70 bg-slate-50/70' : ''}">
+                    <div class="card-surface rounded-2xl p-3.5 ${checked ? 'opacity-65' : ''}">
                       <div class="flex items-start justify-between gap-2">
-                        <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                        <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
                           <input type="checkbox" data-dday-key="${key}" ${checked ? 'checked' : ''}
-                            class="dday-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 text-navy-900 focus:ring-navy-700 shrink-0" />
-                          <div>
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                              <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold">${escapeHtml(d.stage)}</span>
-                              <span class="text-xs font-semibold text-slate-500">${escapeHtml(d.timing)}</span>
+                            class="dday-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 text-navy-900 shrink-0" />
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                              <span class="px-1.5 py-0.5 rounded bg-navy-900 text-white text-[10px] font-bold">${escapeHtml(d.stage)}</span>
+                              <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(d.timing)}</span>
                             </div>
-                            <h3 class="mt-1 text-sm font-extrabold text-slate-900 ${checked ? 'line-through text-slate-500' : ''}">${escapeHtml(d.action)}</h3>
+                            <h3 class="mt-0.5 text-sm font-extrabold text-slate-900 leading-snug ${checked ? 'line-through text-slate-400' : ''}">${escapeHtml(d.action)}</h3>
                           </div>
                         </label>
+                        <button type="button" data-toggle-key="${key}" class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0">
+                          ${open ? '접기 ▲' : '상세 ▼'}
+                        </button>
                       </div>
-                      <p class="mt-2.5 pl-6 text-xs text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(d.detail)}</p>
+                      ${open ? `
+                        <p class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed whitespace-pre-line animate-in">${escapeHtml(d.detail)}</p>
+                      ` : ''}
                     </div>
                   `;
                 }).join('')}
@@ -1895,48 +1860,60 @@
             </div>
           ` : ''}
 
-          ${state.ticketFilter !== 'D-Day 타임라인' ? `
-            <div class="space-y-2.5">
+          ${state.ticketFilter !== 'D-Day' ? `
+            <div class="space-y-2">
               <div class="flex items-center justify-between px-1">
-                <h2 class="text-sm sm:text-base font-extrabold text-navy-900">🎫 10대 핵심 명소·교통 티켓 가이드</h2>
-                <span class="text-xs font-semibold text-slate-400">${filteredTickets.length}건</span>
+                <h2 class="text-xs font-extrabold text-navy-900">🎫 명소·교통 티켓 가이드</h2>
+                <span class="text-[11px] text-slate-400 font-semibold">${filteredTickets.length}건</span>
               </div>
               ${filteredTickets.length === 0 ? `
-                <div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500">검색 조건에 맞는 티켓 안내가 없습니다.</div>
+                <div class="card-surface rounded-2xl p-7 text-center text-xs text-slate-500">검색 조건에 맞는 티켓 안내가 없습니다.</div>
               ` : `
-                <div class="space-y-3">
-                  ${filteredTickets.map((t) => `
-                    <article class="card-surface rounded-2xl p-4 space-y-2.5">
-                      <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="space-y-1">
-                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
-                          <h3 class="text-base font-extrabold text-slate-900 whitespace-pre-line leading-snug">${escapeHtml(t.target)}</h3>
+                <div class="space-y-2">
+                  ${filteredTickets.map((t, idx) => {
+                    const key = `tkt-${idx}`;
+                    const open = isExpanded(key);
+                    const hasStar = (t.required || '').includes('★');
+                    const copyHtml = renderCopyChip(t.cnName, '중국어');
+                    return `
+                      <article class="card-surface rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
+                              ${hasStar ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">★ 필수주의</span>` : ''}
+                            </div>
+                            <h3 class="text-[15px] font-extrabold text-slate-900 whitespace-pre-line leading-snug">${escapeHtml(t.target)}</h3>
+                          </div>
+                          <button type="button" data-toggle-key="${key}" class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0">
+                            ${open ? '접기 ▲' : '상세 ▼'}
+                          </button>
                         </div>
-                        <div class="rounded-xl bg-sky-50 border border-sky-200/80 px-3 py-1.5 text-right shrink-0">
-                          <div class="text-[10px] font-bold text-sky-700">예상 요금</div>
-                          <div class="text-xs font-extrabold text-navy-900 whitespace-pre-line">${escapeHtml(t.price)}</div>
-                        </div>
-                      </div>
 
-                      ${renderCopyChip(t.cnName, '중국어 명칭') ? `<div>${renderCopyChip(t.cnName, '중국어 명칭')}</div>` : ''}
-
-                      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                        <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
-                          <div class="font-bold text-slate-800 mb-1">🛒 예매·구입 방법</div>
-                          <p class="text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(t.booking)}</p>
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                          <span class="text-xs font-bold text-navy-800 bg-sky-50 border border-sky-200/70 px-2.5 py-1 rounded-lg">${escapeHtml(t.price.replace(/\n+/g, ' '))}</span>
+                          ${copyHtml}
                         </div>
-                        <div class="rounded-xl bg-rose-50/50 border border-rose-200/70 p-3">
-                          <div class="font-bold text-rose-900 mb-1">⚠️ 필수 준비물 · 주의</div>
-                          <p class="text-slate-700 leading-relaxed">${formatHighlightedText(t.required)}</p>
-                        </div>
-                      </div>
 
-                      <div class="rounded-xl bg-slate-50/70 px-3 py-2.5 text-xs text-slate-600 leading-relaxed">
-                        <span class="font-bold text-navy-900 mr-1">💡 현장 꿀팁:</span>
-                        <span>${formatHighlightedText(t.tips)}</span>
-                      </div>
-                    </article>
-                  `).join('')}
+                        ${open ? `
+                          <div class="pt-2.5 border-t border-slate-100 space-y-2 text-xs animate-in">
+                            <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-2.5">
+                              <div class="font-bold text-slate-800 mb-0.5">🛒 예매·구입</div>
+                              <p class="text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(t.booking)}</p>
+                            </div>
+                            <div class="rounded-xl bg-rose-50/50 border border-rose-200/70 p-2.5">
+                              <div class="font-bold text-rose-900 mb-0.5">⚠️ 필수 준비물·주의</div>
+                              <p class="text-slate-700 leading-relaxed">${formatHighlightedText(t.required)}</p>
+                            </div>
+                            <div class="rounded-xl bg-slate-50/70 p-2.5 text-slate-600 leading-relaxed">
+                              <span class="font-bold text-navy-900 mr-1">💡 현장 팁:</span>
+                              <span>${formatHighlightedText(t.tips)}</span>
+                            </div>
+                          </div>
+                        ` : ''}
+                      </article>
+                    `;
+                  }).join('')}
                 </div>
               `}
             </div>
@@ -1945,14 +1922,14 @@
       `;
     }
 
-    // ---- Tab 3: 맛집·배달 ----
+    // ---- Tab 3: 맛집·배달 (Compact + Tap to Expand) ----
     function renderFoodTab() {
-      const filters = ['전체', '일정 맛집', '대체·참고', '🛵 Day 1 룸술 배달 5선', '💡 주문 6대 수칙'];
+      const filters = ['전체', '일정 맛집', '대체·참고', '🛵 룸술 배달 5선', '💡 주문 수칙'];
       const q = state.foodQuery.trim().toLowerCase();
 
       const isAlt = (f) => f.category.includes('대체') || f.category.includes('참고');
       const filteredFoods = (state.data.foods || []).filter((f) => {
-        if (state.foodFilter === '🛵 Day 1 룸술 배달 5선' || state.foodFilter === '💡 주문 6대 수칙') return false;
+        if (state.foodFilter === '🛵 룸술 배달 5선' || state.foodFilter === '💡 주문 수칙') return false;
         if (state.foodFilter === '일정 맛집' && isAlt(f)) return false;
         if (state.foodFilter === '대체·참고' && !isAlt(f)) return false;
         if (!q) return true;
@@ -1960,22 +1937,22 @@
           .some((v) => String(v || '').toLowerCase().includes(q));
       });
 
-      const showEleme = state.foodFilter === '전체' || state.foodFilter === '🛵 Day 1 룸술 배달 5선';
+      const showEleme = state.foodFilter === '전체' || state.foodFilter === '🛵 룸술 배달 5선';
       const filteredEleme = (state.data.elemeMenus || []).filter((e) => {
         if (!q) return true;
         return [e.name, e.cnQuery, e.brand, e.reason, e.tips].some((v) => String(v || '').toLowerCase().includes(q));
       });
 
-      const showRules = state.foodFilter === '전체' || state.foodFilter === '💡 주문 6대 수칙';
+      const showRules = state.foodFilter === '전체' || state.foodFilter === '💡 주문 수칙';
       const filteredRules = (state.data.foodRules || []).filter((r) => {
         if (!q) return true;
         return [r.title, r.detail].some((v) => String(v || '').toLowerCase().includes(q));
       });
 
       return `
-        <section class="space-y-4">
-          <div class="card-surface rounded-2xl p-3.5 sm:p-4 space-y-3">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <section class="space-y-3">
+          <div class="card-surface rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               ${filters.map((f) => `
                 <button type="button" data-food-filter="${f}"
                   class="food-filter-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border ${
@@ -1989,90 +1966,116 @@
             </div>
 
             <div class="relative">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
               <input id="foodSearchInput" type="search" value="${escapeHtml(state.foodQuery)}"
-                placeholder="맛집, 메뉴(꿔바로우, 훠궈, 홍창), 어러머 검색..."
-                class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700" />
+                placeholder="맛집, 메뉴, 어러머 검색"
+                class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-navy-700" />
             </div>
           </div>
 
-          ${!['🛵 Day 1 룸술 배달 5선', '💡 주문 6대 수칙'].includes(state.foodFilter) ? `
-            <div class="space-y-2.5">
+          ${!['🛵 룸술 배달 5선', '💡 주문 수칙'].includes(state.foodFilter) ? `
+            <div class="space-y-2">
               <div class="flex items-center justify-between px-1">
-                <h2 class="text-sm sm:text-base font-extrabold text-navy-900">🍽️ 하얼빈 핵심 맛집 & 길거리 미식</h2>
-                <span class="text-xs font-semibold text-slate-400">${filteredFoods.length}곳</span>
+                <h2 class="text-xs font-extrabold text-navy-900">🍽️ 하얼빈 핵심 맛집</h2>
+                <span class="text-[11px] text-slate-400 font-semibold">${filteredFoods.length}곳</span>
               </div>
               ${filteredFoods.length === 0 ? `
-                <div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500">검색 조건에 맞는 맛집이 없습니다.</div>
+                <div class="card-surface rounded-2xl p-7 text-center text-xs text-slate-500">검색 조건에 맞는 맛집이 없습니다.</div>
               ` : `
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  ${filteredFoods.map((f) => `
-                    <article class="card-surface rounded-2xl p-4 flex flex-col justify-between gap-2.5">
-                      <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${getCategoryBadgeClass(f.category)}">${escapeHtml(f.category)}</span>
-                          <span class="text-[11px] font-bold text-navy-700 bg-sky-50 px-2 py-0.5 rounded-md">${escapeHtml(f.schedule)}</span>
+                <div class="space-y-2">
+                  ${filteredFoods.map((f, idx) => {
+                    const key = `food-${idx}`;
+                    const open = isExpanded(key);
+                    return `
+                      <article class="card-surface rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getCategoryBadgeClass(f.category)}">${escapeHtml(f.category)}</span>
+                              <span class="text-[11px] font-bold text-navy-700">${escapeHtml(f.schedule)}</span>
+                            </div>
+                            <h3 class="mt-1 text-[15px] font-extrabold text-slate-900">${escapeHtml(f.name)}</h3>
+                            <p class="text-[11px] text-slate-500">📍 ${escapeHtml(f.area)}</p>
+                          </div>
+                          <button type="button" data-toggle-key="${key}" class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0">
+                            ${open ? '접기 ▲' : '팁 ▼'}
+                          </button>
                         </div>
-                        <div>
-                          <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(f.name)}</h3>
-                          <p class="text-xs text-slate-500 mt-0.5">📍 ${escapeHtml(f.area)}</p>
+
+                        <div class="flex items-center gap-2 flex-wrap">
+                          ${renderCopyChip(f.cnQuery, '검색어')}
                         </div>
-                        <div>${renderCopyChip(f.cnQuery, '검색어')}</div>
-                        <div class="rounded-xl bg-amber-50/60 border border-amber-200/70 px-3 py-2 text-xs">
-                          <span class="font-bold text-amber-900">추천 메뉴: </span>
-                          <span class="text-slate-700">${escapeHtml(f.menu)}</span>
+
+                        <div class="text-xs text-slate-700 bg-amber-50/60 border border-amber-200/60 rounded-xl px-2.5 py-1.5">
+                          <span class="font-bold text-amber-900">메뉴: </span>${escapeHtml(f.menu)}
                         </div>
-                      </div>
-                      <p class="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">${escapeHtml(f.tips)}</p>
-                    </article>
-                  `).join('')}
+
+                        ${open ? `
+                          <p class="pt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed animate-in">${escapeHtml(f.tips)}</p>
+                        ` : ''}
+                      </article>
+                    `;
+                  }).join('')}
                 </div>
               `}
             </div>
           ` : ''}
 
           ${showEleme && filteredEleme.length > 0 ? `
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between px-1">
-                <h2 class="text-sm sm:text-base font-extrabold text-navy-900">🛵 Day 1 객실 룸술 어러머(饿了么) 배달 5선</h2>
-              </div>
+            <div class="space-y-2">
+              <h2 class="text-xs font-extrabold text-navy-900 px-1">🛵 Day 1 객실 룸술 어러머 배달 5선</h2>
               ${state.data.elemeNote ? `
-                <div class="rounded-2xl bg-navy-900 text-white px-4 py-3 text-xs leading-relaxed flex items-start gap-2">
-                  <span>${escapeHtml(state.data.elemeNote)}</span>
-                </div>
+                <div class="rounded-xl bg-navy-900 text-white px-3.5 py-2.5 text-[11px] leading-relaxed">${escapeHtml(state.data.elemeNote)}</div>
               ` : ''}
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                ${filteredEleme.map((e) => `
-                  <article class="card-surface rounded-2xl p-4 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[11px] font-bold">${escapeHtml(e.rank)}</span>
-                      <span class="text-[11px] text-slate-500 font-semibold">${escapeHtml(e.option)}</span>
-                    </div>
-                    <div>
-                      <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(e.name)}</h3>
-                      <p class="text-xs text-slate-500 mt-0.5">추천 브랜드: ${escapeHtml(e.brand)}</p>
-                    </div>
-                    <div>${renderCopyChip(e.cnQuery, '어러머')}</div>
-                    <p class="text-xs text-slate-700 leading-relaxed bg-slate-50 rounded-xl p-2.5">${escapeHtml(e.reason)}</p>
-                    <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-navy-900">주문 팁:</strong> ${escapeHtml(e.tips)}</p>
-                  </article>
-                `).join('')}
+              <div class="space-y-2">
+                ${filteredEleme.map((e, idx) => {
+                  const key = `eleme-${idx}`;
+                  const open = isExpanded(key);
+                  return `
+                    <article class="card-surface rounded-2xl p-3.5 space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[10px] font-bold">${escapeHtml(e.rank)}</span>
+                          <h3 class="mt-1 text-[15px] font-extrabold text-slate-900">${escapeHtml(e.name)}</h3>
+                          <p class="text-[11px] text-slate-500">${escapeHtml(e.brand)}</p>
+                        </div>
+                        <button type="button" data-toggle-key="${key}" class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-600 shrink-0">
+                          ${open ? '접기 ▲' : '팁 ▼'}
+                        </button>
+                      </div>
+                      <div>${renderCopyChip(e.cnQuery, '어러머')}</div>
+                      ${open ? `
+                        <div class="pt-2 border-t border-slate-100 space-y-1.5 text-xs animate-in">
+                          <p class="text-slate-700 leading-relaxed">${escapeHtml(e.reason)}</p>
+                          <p class="text-slate-600 leading-relaxed"><strong class="text-navy-900">주문 팁:</strong> ${escapeHtml(e.tips)}</p>
+                        </div>
+                      ` : ''}
+                    </article>
+                  `;
+                }).join('')}
               </div>
             </div>
           ` : ''}
 
           ${showRules && filteredRules.length > 0 ? `
-            <div class="space-y-2.5">
-              <h2 class="text-sm sm:text-base font-extrabold text-navy-900 px-1">💡 하얼빈 미식·배달 6대 수칙</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                ${filteredRules.map((r) => `
-                  <div class="card-surface rounded-2xl p-3.5 space-y-1">
-                    <h3 class="text-xs sm:text-sm font-extrabold text-navy-900">${escapeHtml(r.title)}</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(r.detail)}</p>
-                  </div>
-                `).join('')}
+            <div class="space-y-2">
+              <h2 class="text-xs font-extrabold text-navy-900 px-1">💡 하얼빈 주문 6대 수칙</h2>
+              <div class="card-surface rounded-2xl divide-y divide-slate-100 overflow-hidden">
+                ${filteredRules.map((r, idx) => {
+                  const key = `rule-${idx}`;
+                  const open = isExpanded(key);
+                  return `
+                    <div class="p-3.5">
+                      <button type="button" data-toggle-key="${key}" class="toggle-detail-btn w-full flex items-center justify-between gap-2 text-left">
+                        <span class="text-xs font-extrabold text-navy-900">${escapeHtml(r.title)}</span>
+                        <span class="text-[11px] font-bold text-slate-400 shrink-0">${open ? '▲' : '▼'}</span>
+                      </button>
+                      ${open ? `<p class="mt-2 text-xs text-slate-600 leading-relaxed animate-in">${escapeHtml(r.detail)}</p>` : ''}
+                    </div>
+                  `;
+                }).join('')}
               </div>
             </div>
           ` : ''}
@@ -2080,7 +2083,7 @@
       `;
     }
 
-    // ---- Tab 4: 숙소·체크 ----
+    // ---- Tab 4: 숙소·체크 (Ultra-Clean Mobile Checklist + Compact Cards) ----
     function renderStayTab() {
       const checklist = state.data.checklist || [];
       const total = checklist.length;
@@ -2100,35 +2103,27 @@
       const rationaleRow = hotelRows[3];
 
       return `
-        <section class="space-y-5">
-          <!-- Interactive Checklist Card -->
-          <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex items-start justify-between gap-3">
+        <section class="space-y-4">
+          <!-- Checklist -->
+          <div class="card-surface rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-base font-extrabold text-slate-900">✅ 여행 준비물 & 실전 체크리스트</h2>
-                <p class="text-xs text-slate-500 mt-0.5">체크 내역은 이 기기에 자동 저장됩니다.</p>
+                <h2 class="text-sm font-extrabold text-slate-900">✅ 준비물 체크리스트</h2>
+                <p class="text-[11px] text-slate-500">${doneCount} / ${total} 완료 (${pct}%) · 자동 저장</p>
               </div>
-              <button type="button" id="openResetConfirmBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0 transition">
+              <button type="button" id="openResetConfirmBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold shrink-0">
                 초기화
               </button>
             </div>
 
-            <!-- Progress Bar -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-slate-600">준비 진행률</span>
-                <span class="text-navy-900">${doneCount} / ${total} (${pct}%)</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-navy-800 to-sky-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-              </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-navy-800 to-sky-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
             </div>
 
-            <!-- Filters -->
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               ${checkFilters.map((f) => `
                 <button type="button" data-check-filter="${f}"
-                  class="check-filter-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition border ${
+                  class="check-filter-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition border ${
                     state.checkFilter === f
                       ? 'bg-navy-900 text-white border-navy-900'
                       : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
@@ -2138,92 +2133,206 @@
               `).join('')}
             </div>
 
-            <!-- Checklist Items -->
             <div class="divide-y divide-slate-100">
               ${filteredChecklist.length === 0 ? `
-                <div class="py-6 text-center text-xs text-slate-500">해당 조건의 항목이 없습니다 🎉</div>
+                <div class="py-5 text-center text-xs text-slate-500">해당 조건의 항목이 없습니다 🎉</div>
               ` : filteredChecklist.map((c) => {
                 const checked = !!state.checkDoneMap[c.id];
+                const dKey = `chkdetail-${c.id}`;
+                const open = isExpanded(dKey);
                 return `
-                  <label class="flex items-start gap-3 py-3 cursor-pointer group">
-                    <input type="checkbox" data-check-id="${escapeHtml(c.id)}" ${checked ? 'checked' : ''}
-                      class="checklist-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 text-navy-900 focus:ring-navy-700 shrink-0" />
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${getPriorityBadgeClass(c.priority)}">${escapeHtml(c.priority)}</span>
-                        <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(c.category)}</span>
-                      </div>
-                      <div class="mt-0.5 text-sm font-bold leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(c.title)}</div>
-                      <p class="mt-1 text-xs leading-relaxed ${checked ? 'text-slate-400' : 'text-slate-600'}">${escapeHtml(c.detail)}</p>
+                  <div class="py-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                        <input type="checkbox" data-check-id="${escapeHtml(c.id)}" ${checked ? 'checked' : ''}
+                          class="checklist-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 text-navy-900 shrink-0" />
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${getPriorityBadgeClass(c.priority)}">${escapeHtml(c.priority)}</span>
+                            <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(c.category)}</span>
+                          </div>
+                          <div class="mt-0.5 text-[13px] font-bold leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHtml(c.title)}</div>
+                        </div>
+                      </label>
+                      ${c.detail ? `
+                        <button type="button" data-toggle-key="${escapeHtml(dKey)}" class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-500 shrink-0">
+                          ${open ? '▲' : '팁 ▼'}
+                        </button>
+                      ` : ''}
                     </div>
-                  </label>
+                    ${open && c.detail ? `
+                      <p class="mt-2 ml-6 text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-2.5 animate-in">${escapeHtml(c.detail)}</p>
+                    ` : ''}
+                  </div>
                 `;
               }).join('')}
             </div>
           </div>
 
           <!-- Hotel Card -->
-          <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-start justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-base font-extrabold text-slate-900">🏨 숙소 정보 · 루자 네오 시 제1병원점</h2>
-                <p class="text-xs text-slate-500 mt-0.5">성 소피아 성당 · 이빈즈자 도보 1~2분 · 큰길 앞 픽업/센딩 최적</p>
-              </div>
-              ${renderCopyChip('如家酒店·neo(哈尔滨中央大街市第一医院店)', '숙소 중문명')}
+          <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="text-sm font-extrabold text-slate-900">🏨 루자 네오 시 제1병원점</h2>
+              ${renderCopyChip('如家酒店·neo(哈尔滨中央大街市第一医院店)', '중문명')}
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="space-y-1.5 text-xs">
               ${mainHotelRows.map((h) => `
-                <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1">
-                  <div class="text-[11px] font-extrabold text-navy-800">${escapeHtml(h.label)}</div>
-                  <div class="text-xs font-semibold text-slate-800 leading-relaxed">${escapeHtml(h.main)}</div>
-                  ${h.sub ? `<div class="text-[11px] text-slate-600 leading-relaxed pt-1 border-t border-slate-200/60">${formatHighlightedText(h.sub)}</div>` : ''}
+                <div class="rounded-xl bg-slate-50 border border-slate-200/60 px-3 py-2">
+                  <span class="font-extrabold text-navy-800 mr-1.5">${escapeHtml(h.label)}:</span>
+                  <span class="text-slate-700">${escapeHtml(h.main)}</span>
                 </div>
               `).join('')}
             </div>
-
             ${rationaleRow ? `
-              <div>
-                <button type="button" id="toggleRationaleBtn" class="text-xs font-bold text-navy-700 hover:underline flex items-center gap-1">
-                  <span>${state.hotelRationaleOpen ? '숙소 확정 근거 접기 ▲' : '숙소 확정 근거 자세히 보기 ▼'}</span>
-                </button>
-                ${state.hotelRationaleOpen ? `
-                  <div class="mt-2.5 rounded-xl bg-sky-50/70 border border-sky-200/80 p-3.5 text-xs text-slate-700 leading-relaxed space-y-2 whitespace-pre-line">
-                    <div>${escapeHtml(rationaleRow.main)}</div>
-                    ${rationaleRow.sub ? `<div class="pt-2 border-t border-sky-200/70">${escapeHtml(rationaleRow.sub)}</div>` : ''}
-                  </div>
-                ` : ''}
-              </div>
+              <button type="button" id="toggleRationaleBtn" class="text-xs font-bold text-navy-700 hover:underline">
+                ${state.hotelRationaleOpen ? '숙소 확정 근거 접기 ▲' : '숙소 확정 근거 보기 ▼'}
+              </button>
+              ${state.hotelRationaleOpen ? `
+                <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3 text-xs text-slate-700 leading-relaxed space-y-2 whitespace-pre-line animate-in">
+                  <div>${escapeHtml(rationaleRow.main)}</div>
+                  ${rationaleRow.sub ? `<div class="pt-2 border-t border-sky-200/70">${escapeHtml(rationaleRow.sub)}</div>` : ''}
+                </div>
+              ` : ''}
             ` : ''}
           </div>
 
           <!-- Essential Apps 4 -->
-          <div class="space-y-2.5">
-            <h2 class="text-sm sm:text-base font-extrabold text-navy-900 px-1">📱 하얼빈 필수 앱 4종 세팅 가이드</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${(state.data.apps || []).map((app) => `
-                <article class="card-surface rounded-2xl p-4 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(app.name)}</h3>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${getPriorityBadgeClass(app.priority)}">${escapeHtml(app.priority)}</span>
+          <div class="space-y-2">
+            <h2 class="text-xs font-extrabold text-navy-900 px-1">📱 필수 앱 4종</h2>
+            <div class="card-surface rounded-2xl divide-y divide-slate-100 overflow-hidden">
+              ${(state.data.apps || []).map((app, idx) => {
+                const key = `app-${idx}`;
+                const open = isExpanded(key);
+                return `
+                  <div class="p-3.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <h3 class="text-xs font-extrabold text-slate-900">${escapeHtml(app.name)}</h3>
+                          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${getPriorityBadgeClass(app.priority)}">${escapeHtml(app.priority)}</span>
+                        </div>
+                        <p class="mt-0.5 text-xs text-slate-600">${escapeHtml(app.role)}</p>
+                      </div>
+                      <button type="button" data-toggle-key="${key}" class="toggle-detail-btn px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-500 shrink-0">
+                        ${open ? '▲' : '세팅 ▼'}
+                      </button>
+                    </div>
+                    ${open ? `
+                      <div class="mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600 leading-relaxed space-y-1 animate-in">
+                        <p><strong class="text-slate-800">출국 전:</strong> ${escapeHtml(app.prep)}</p>
+                        <p><strong class="text-slate-800">현지 팁:</strong> ${escapeHtml(app.tips)}</p>
+                      </div>
+                    ` : ''}
                   </div>
-                  <p class="text-xs font-semibold text-navy-800">${escapeHtml(app.role)}</p>
-                  <div class="text-xs text-slate-600 leading-relaxed space-y-1 pt-1 border-t border-slate-100">
-                    <p><strong class="text-slate-800">출국 전:</strong> ${escapeHtml(app.prep)}</p>
-                    <p><strong class="text-slate-800">현지 팁:</strong> ${escapeHtml(app.tips)}</p>
-                  </div>
-                </article>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
           </div>
         </section>
       `;
     }
 
+    function renderFlightModal() {
+      const body = document.getElementById('flightModalBody');
+      if (!body) return;
+      const rawFlight = (state.data.meta && state.data.meta.flight) || '';
+      body.innerHTML = `
+        <!-- Outbound -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold">가는 편 · 1/12 (화)</span>
+            <span class="text-xs font-bold text-sky-700">CZ684 · 약 2시간 20분</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-center">
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900 tracking-tight">ICN</div>
+              <div class="text-sm font-extrabold text-navy-800">13:50</div>
+              <div class="text-[11px] text-slate-500">인천 T1 (KST)</div>
+            </div>
+            <div class="flex-1 flex flex-col items-center px-2">
+              <span class="text-[10px] font-bold text-slate-400">직항</span>
+              <div class="w-full h-px bg-slate-300 relative my-1.5">
+                <span class="absolute left-1/2 -translate-x-1/2 -top-2.5 text-sm">✈️</span>
+              </div>
+              <span class="text-[10px] font-semibold text-sky-700">시차 -1시간</span>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900 tracking-tight">HRB</div>
+              <div class="text-sm font-extrabold text-navy-800">15:10</div>
+              <div class="text-[11px] text-slate-500">하얼빈 타이핑 (현지)</div>
+            </div>
+          </div>
+          <div class="pt-2.5 border-t border-slate-200/80 text-xs text-slate-600 space-y-1 leading-relaxed">
+            <p><strong class="text-slate-800">속초 출발:</strong> 07:30 자차 출발 → 11:00 전 T1 도착 (장기주차/대행)</p>
+            <p><strong class="text-slate-800">하얼빈 도착:</strong> 사전예약 픽업 차량(SUV/7인승)으로 루자 네오 이동 (~50분)</p>
+          </div>
+        </div>
+
+        <!-- Inbound -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-[11px] font-bold">오는 편 · 1/15 (금)</span>
+            <span class="text-xs font-bold text-sky-700">CZ683 · 약 2시간 15분</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-center">
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900 tracking-tight">HRB</div>
+              <div class="text-sm font-extrabold text-navy-800">16:15</div>
+              <div class="text-[11px] text-slate-500">하얼빈 타이핑 (현지)</div>
+            </div>
+            <div class="flex-1 flex flex-col items-center px-2">
+              <span class="text-[10px] font-bold text-slate-400">직항</span>
+              <div class="w-full h-px bg-slate-300 relative my-1.5">
+                <span class="absolute left-1/2 -translate-x-1/2 -top-2.5 text-sm">✈️</span>
+              </div>
+              <span class="text-[10px] font-semibold text-sky-700">시차 +1시간</span>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900 tracking-tight">ICN</div>
+              <div class="text-sm font-extrabold text-navy-800">19:30</div>
+              <div class="text-[11px] text-slate-500">인천 T1 (KST)</div>
+            </div>
+          </div>
+          <div class="pt-2.5 border-t border-slate-200/80 text-xs text-slate-600 space-y-1 leading-relaxed">
+            <p><strong class="text-slate-800">공항 센딩:</strong> 12:30~12:45 루자 네오 정문 출발 → 13:30~13:45 공항 도착</p>
+            <p><strong class="text-slate-800">속초 귀가:</strong> 20:30 인천 T1 자차 출발 → 23:30~23:50 속초 도착</p>
+          </div>
+        </div>
+
+        ${rawFlight ? `
+          <div class="rounded-xl bg-sky-50/70 border border-sky-200/70 px-3 py-2 text-[11px] text-slate-600 leading-relaxed">
+            <span class="font-bold text-navy-800">시트 원문: </span>${escapeHtml(rawFlight)}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderPhraseModal() {
+      const list = document.getElementById('phraseList');
+      if (!list) return;
+      const phrases = (state.data.phrases && state.data.phrases.length > 0) ? state.data.phrases : DEFAULT_PHRASES;
+      list.innerHTML = phrases.map((p) => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-navy-900 text-[10px] font-extrabold shrink-0">${escapeHtml(p.tag || '실전')}</span>
+              <span class="text-xs font-bold text-navy-800 truncate">${escapeHtml(p.label)}</span>
+            </div>
+            <button type="button" data-copy="${escapeHtml(p.cn)}" data-copy-label="중국어"
+              class="copy-trigger px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-[11px] font-bold shrink-0">복사</button>
+          </div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug break-words select-all">${escapeHtml(p.cn)}</div>
+          ${p.ko ? `<div class="text-xs font-bold text-slate-700">"${escapeHtml(p.ko)}"</div>` : ''}
+          ${p.pron ? `<div class="text-xs font-semibold text-sky-800">발음: ${escapeHtml(p.pron)}</div>` : ''}
+          ${p.note ? `<div class="text-[11px] text-slate-500">${escapeHtml(p.note)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
     function updateTabButtons() {
       document.querySelectorAll('.desktop-tab').forEach((btn) => {
         const active = btn.dataset.tab === state.activeTab;
-        btn.className = 'desktop-tab py-2 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 ' +
+        btn.className = 'desktop-tab py-2 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ' +
           (active ? 'tab-btn-active' : 'text-slate-600 hover:text-slate-900');
       });
       document.querySelectorAll('.mobile-tab').forEach((btn) => {
@@ -2236,8 +2345,6 @@
     function renderActiveTab() {
       const container = document.getElementById('tabContent');
       if (!container) return;
-
-      // Preserve search input focus if currently typing
       const activeId = document.activeElement ? document.activeElement.id : '';
       const selStart = document.activeElement && document.activeElement.selectionStart;
 
@@ -2259,34 +2366,12 @@
       }
     }
 
-    function renderPhraseModal() {
-      const list = document.getElementById('phraseList');
-      if (!list) return;
-      list.innerHTML = QUICK_PHRASES.map((p) => `
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-navy-900 text-[10px] font-extrabold shrink-0">${escapeHtml(p.tag || '실전')}</span>
-              <span class="text-xs font-bold text-navy-800 truncate">${escapeHtml(p.label)}</span>
-            </div>
-            <button type="button" data-copy="${escapeHtml(p.cn)}" data-copy-label="중국어"
-              class="copy-trigger px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-[11px] font-bold shrink-0">복사</button>
-          </div>
-          <div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug break-words select-all">${escapeHtml(p.cn)}</div>
-          ${p.ko ? `<div class="text-xs font-bold text-slate-700">"${escapeHtml(p.ko)}"</div>` : ''}
-          <div class="text-xs font-semibold text-sky-800">발음: ${escapeHtml(p.pron)}</div>
-          <div class="text-[11px] text-slate-500">${escapeHtml(p.note)}</div>
-        </div>
-      `).join('');
-    }
-
     function openModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('hidden');
       el.classList.add('flex');
     }
-
     function closeModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -2295,7 +2380,6 @@
     }
 
     function attachEvents() {
-      // Tab switching (delegated)
       document.querySelectorAll('[data-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.activeTab = btn.dataset.tab;
@@ -2304,7 +2388,15 @@
         });
       });
 
-      // Header quick actions
+      document.getElementById('openFlightBtn').addEventListener('click', () => {
+        renderFlightModal();
+        openModal('flightModal');
+      });
+      document.getElementById('closeFlightModal').addEventListener('click', () => closeModal('flightModal'));
+      document.getElementById('flightModal').addEventListener('click', (e) => {
+        if (e.target.id === 'flightModal') closeModal('flightModal');
+      });
+
       document.getElementById('copyHotelHeaderBtn').addEventListener('click', () => {
         copyText('如家酒店·neo(哈尔滨中央大街市第一医院店)', '숙소 중문명');
       });
@@ -2327,7 +2419,6 @@
         if (e.target.id === 'syncModal') closeModal('syncModal');
       });
 
-      // Secret 5-tap on title + Alt+Shift+T shortcut (matching class-001)
       document.getElementById('headerTitle').addEventListener('click', () => {
         state.titleTapCount += 1;
         clearTimeout(state.titleTapTimer);
@@ -2339,21 +2430,21 @@
           state.titleTapTimer = setTimeout(() => { state.titleTapCount = 0; }, 1200);
         }
       });
+
       document.addEventListener('keydown', (e) => {
         if (e.altKey && e.shiftKey && e.key.toLowerCase() === 't') {
           updateSyncIndicators();
           openModal('syncModal');
         } else if (e.key === 'Escape') {
+          closeModal('flightModal');
           closeModal('phraseModal');
           closeModal('syncModal');
           closeModal('confirmResetModal');
         }
       });
 
-      // Sync modal controls
       document.getElementById('syncNowBtn').addEventListener('click', () => {
-        const inputVal = document.getElementById('sheetIdInput').value;
-        const newId = extractSheetId(inputVal);
+        const newId = extractSheetId(document.getElementById('sheetIdInput').value);
         if (newId !== state.sheetId) {
           state.sheetId = newId;
           safeStorageSet('harbin_sheet_id', newId);
@@ -2375,7 +2466,6 @@
         syncFromGoogleSheets(false);
       });
 
-      // Reset checklist modal
       document.getElementById('cancelResetBtn').addEventListener('click', () => closeModal('confirmResetModal'));
       document.getElementById('confirmResetModal').addEventListener('click', (e) => {
         if (e.target.id === 'confirmResetModal') closeModal('confirmResetModal');
@@ -2388,83 +2478,66 @@
         showToast('체크리스트가 초기화되었습니다.');
       });
 
-      // Delegated events inside main tabContent & phraseModal
       document.addEventListener('click', (e) => {
         const copyBtn = e.target.closest('.copy-trigger');
-        if (copyBtn) {
-          copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLabel);
+        if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLabel); return; }
+
+        const toggleBtn = e.target.closest('.toggle-detail-btn');
+        if (toggleBtn) {
+          const k = toggleBtn.dataset.toggleKey;
+          state.expanded[k] = !state.expanded[k];
+          renderActiveTab();
           return;
         }
+
         const dayBtn = e.target.closest('.schedule-day-btn');
         if (dayBtn) {
           state.scheduleDay = dayBtn.dataset.scheduleDay;
+          state.daySummaryOpen = false;
+          renderActiveTab();
+          return;
+        }
+        if (e.target.closest('#toggleDaySummaryBtn')) {
+          state.daySummaryOpen = !state.daySummaryOpen;
           renderActiveTab();
           return;
         }
         const ticketBtn = e.target.closest('.ticket-filter-btn');
-        if (ticketBtn) {
-          state.ticketFilter = ticketBtn.dataset.ticketFilter;
-          renderActiveTab();
-          return;
-        }
+        if (ticketBtn) { state.ticketFilter = ticketBtn.dataset.ticketFilter; renderActiveTab(); return; }
+
         const foodBtn = e.target.closest('.food-filter-btn');
-        if (foodBtn) {
-          state.foodFilter = foodBtn.dataset.foodFilter;
-          renderActiveTab();
-          return;
-        }
+        if (foodBtn) { state.foodFilter = foodBtn.dataset.foodFilter; renderActiveTab(); return; }
+
         const checkFilterBtn = e.target.closest('.check-filter-btn');
-        if (checkFilterBtn) {
-          state.checkFilter = checkFilterBtn.dataset.checkFilter;
-          renderActiveTab();
-          return;
-        }
-        if (e.target.closest('#openResetConfirmBtn')) {
-          openModal('confirmResetModal');
-          return;
-        }
-        if (e.target.closest('#toggleRationaleBtn')) {
-          state.hotelRationaleOpen = !state.hotelRationaleOpen;
-          renderActiveTab();
-          return;
-        }
+        if (checkFilterBtn) { state.checkFilter = checkFilterBtn.dataset.checkFilter; renderActiveTab(); return; }
+
+        if (e.target.closest('#openResetConfirmBtn')) { openModal('confirmResetModal'); return; }
+        if (e.target.closest('#toggleRationaleBtn')) { state.hotelRationaleOpen = !state.hotelRationaleOpen; renderActiveTab(); return; }
       });
 
       document.addEventListener('input', (e) => {
-        if (e.target.id === 'scheduleSearchInput') {
-          state.scheduleQuery = e.target.value;
-          renderActiveTab();
-        } else if (e.target.id === 'ticketSearchInput') {
-          state.ticketQuery = e.target.value;
-          renderActiveTab();
-        } else if (e.target.id === 'foodSearchInput') {
-          state.foodQuery = e.target.value;
-          renderActiveTab();
-        }
+        if (e.target.id === 'scheduleSearchInput') { state.scheduleQuery = e.target.value; renderActiveTab(); }
+        else if (e.target.id === 'ticketSearchInput') { state.ticketQuery = e.target.value; renderActiveTab(); }
+        else if (e.target.id === 'foodSearchInput') { state.foodQuery = e.target.value; renderActiveTab(); }
       });
 
       document.addEventListener('change', (e) => {
         if (e.target.classList.contains('checklist-checkbox')) {
-          const id = e.target.dataset.checkId;
-          state.checkDoneMap[id] = e.target.checked;
+          state.checkDoneMap[e.target.dataset.checkId] = e.target.checked;
           safeStorageSet('harbin_checks_' + state.sheetId, state.checkDoneMap);
           renderActiveTab();
         } else if (e.target.classList.contains('dday-checkbox')) {
-          const key = e.target.dataset.ddayKey;
-          state.ddayDoneMap[key] = e.target.checked;
+          state.ddayDoneMap[e.target.dataset.ddayKey] = e.target.checked;
           safeStorageSet('harbin_dday_' + state.sheetId, state.ddayDoneMap);
           renderActiveTab();
         }
       });
     }
 
-    // Boot
     initFromUrlAndCache();
-    updateDdayBadge();
     updateSyncIndicators();
     attachEvents();
     renderActiveTab();
-    // Silent background live fetch from Google Sheets
     syncFromGoogleSheets(true);
   </script>
 </body>

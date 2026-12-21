@@ -1203,40 +1203,68 @@
 
     const QUICK_PHRASES = [
       {
-        label: '숙소 주소 (택시/디디 기사님)',
-        cn: '如家酒店·neo(哈尔滨中央大街市第一医院店)',
-        pron: '루자 주디엔 네오 (하얼빈 중양다제 스디이이위엔디엔)',
-        note: '성 소피아 성당 · 이빈즈자 도보 1~2분 사거리 코너 정문'
+        tag: '차량·숙소',
+        label: '큰길 정문 정차 요청 (캐리어 3개)',
+        cn: '请直接开到大路边的酒店正门口停，我们有三个大行李箱。',
+        pron: '칭 즈지에 카이 다오 다루비엔 더 주디엔 정먼커우 팅, 워먼 요우 산거 다 싱리샹.',
+        ko: '큰길가 호텔 정문 바로 앞에 세워주세요, 큰 캐리어가 3개 있습니다.',
+        note: '목적지: 如家酒店·neo(哈尔滨中央大街市第一医院店)'
       },
       {
-        label: '시원한 맥주 요청 (식당 필수!)',
-        cn: '请给我冰的哈尔滨啤酒',
-        pron: '칭 게이 워 빙더 하얼빈 피지우',
-        note: '핵심 단어: 冰的 (빙더 = 차가운 것). 안 말하면 상온 맥주가 나옵니다'
+        tag: '호텔 프런트',
+        label: '조식 시간 & 체크아웃 후 짐 보관(寄存)',
+        cn: '请问早餐几点到几点？退房以后可以把行李寄存在前台吗？',
+        pron: '칭원 자오찬 지디엔 다오 지디엔? 투이팡 이후 커이 바 싱리 지춘 짜이 치엔타이 마?',
+        ko: '조식은 몇 시부터 몇 시까지인가요? 체크아웃 후 프런트에 짐을 맡길 수 있나요?',
+        note: 'Day 1 체크인 시 Day 2 조식 확인 · Day 4 라오추지아 오픈런 전 캐리어 보관용'
       },
       {
-        label: '일회용 수저 3인분 (어러머 배달)',
-        cn: '需要餐具 3份',
-        pron: '쉬야오 찬쥐 싼펀',
-        note: '어러머 결제 직전 기본값(无需餐具)을 반드시 3인분으로 변경'
+        tag: '배달·어러머',
+        label: '1층 보관함(外卖柜) 픽업 번호 요청',
+        cn: '麻烦放一楼外卖柜，或者放前台，请发一下取餐码。',
+        pron: '마판 팡 이러우 와이마이구이, 후어저 팡 치엔타이, 칭 파 이샤 취찬마.',
+        ko: '1층 배달 보관함이나 프런트에 맡겨주시고, 픽업 번호 좀 보내주세요.',
+        note: '핵심 단어: 外卖柜(배달 보관함), 取餐码(픽업 번호), 需要餐具 3份(수저 3인분)'
       },
       {
-        label: '1층 배달 보관함 문의',
-        cn: '请问外卖柜在哪里？',
-        pron: '칭원 와이마이구이 짜이 날리?',
-        note: '어러머 배달 도착 알림이 오면 1층 로비 배달 보관함에서 픽업'
+        tag: '철솥찜(산허툰)',
+        label: '옥수수전병 붙이기 & 뜸 들이는 시간',
+        cn: '锅边贴一圈玉米饼，大概还要焖多久能吃？',
+        pron: '궈비엔 티에 이취엔 위미빙, 다까이 하이야오 먼 두어지우 넝츠?',
+        ko: '솥 가장자리에 옥수수전병 한 바퀴 붙여주시고, 얼마나 더 뜸 들여야 먹을 수 있나요?',
+        note: '동북 철솥찜 실전 용어: 贴饼(솥벽에 전병 붙이기), 焖(뚜껑 덮고 푹 찌기)'
       },
       {
-        label: '하얼빈 빙설대세계',
-        cn: '哈尔滨冰雪大世界',
-        pron: '하얼빈 빙쉐 다스지에',
-        note: 'Day 2 15:30 입장 · 스마오다다오역(世茂大道站) 2호선 1정거장'
+        tag: '꼬치(샤오카오)',
+        label: '식지 않게 두 번 나눠서 굽기 요청',
+        cn: '肉串别一次全烤出来，分两批上，怕凉了。',
+        pron: '로우촨 비에 이츠 취엔 카오 추라이, 펀 량피 샹, 파 량러.',
+        ko: '꼬치를 한 번에 다 굽지 마시고, 식을까 봐 그러니 두 번에 나눠서 내어주세요.',
+        note: '차오스제 로컬 노포 필수! 차가운 맥주는 冰的(빙더) 함께 요청'
       },
       {
-        label: '안중근 의사 기념관',
-        cn: '安重根义士纪念馆 (哈尔滨站南广场)',
-        pron: '안중건 이스 지니엔관 (하얼빈짠 난광창)',
-        note: 'Day 3 13:35 방문 · 실물 여권 원본 필수 · 11:30~13:30 점심 휴관'
+        tag: '식당 커스텀',
+        label: '고수 빼기 · 덜 짜게 · 덜 기름지게',
+        cn: '不要香菜，少盐少油，微辣就行。',
+        pron: '부야오 샹차이, 샤오옌 샤오요우, 웨이라 지우싱.',
+        ko: '고수 빼주시고, 덜 짜고 덜 기름지게, 약간 매운맛으로 해주세요.',
+        note: '동북요리·마라반·훠궈 등 간이 센 현지 식당에서 쓰기 좋은 한 줄 조합'
+      },
+      {
+        tag: '겨울 별미',
+        label: '동리(얼린 배) 찬물 해동 & 빨대 요청',
+        cn: '这个冻梨能帮忙拿冷水泡一下化开吗？顺便给根吸管。',
+        pron: '저거 동리 넝 방망 나 렁수이 파오 이샤 화카이 마? 슌비엔 게이 건 시관.',
+        ko: '이 동리 찬물에 좀 담가서 녹여주실 수 있나요? 빨대도 하나 같이 주세요.',
+        note: '핵심 단어: 冷水泡(찬물에 담그기), 化开(녹다), 吸管(빨대)'
+      },
+      {
+        tag: '빙설대세계',
+        label: '대형 슬라이드 QR 예약 & 난방 휴게실',
+        cn: '请问大滑梯怎么扫码预约？最近能取暖的室内休息区在哪儿？',
+        pron: '칭원 다화티 전머 사오마 위웨? 쭈이진 넝 취놘 더 스네이 시우시취 짜이 날?',
+        ko: '대형 슬라이드는 QR 스캔 예약을 어떻게 하나요? 가장 가까운 난방 휴게공간은 어디인가요?',
+        note: '핵심 단어: 大滑梯(대형 슬라이드), 扫码预约(QR 예약), 取暖(몸 녹이기)'
       }
     ];
 
@@ -2237,11 +2265,15 @@
       list.innerHTML = QUICK_PHRASES.map((p) => `
         <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-navy-800">${escapeHtml(p.label)}</span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-navy-900 text-[10px] font-extrabold shrink-0">${escapeHtml(p.tag || '실전')}</span>
+              <span class="text-xs font-bold text-navy-800 truncate">${escapeHtml(p.label)}</span>
+            </div>
             <button type="button" data-copy="${escapeHtml(p.cn)}" data-copy-label="중국어"
-              class="copy-trigger px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-[11px] font-bold">복사</button>
+              class="copy-trigger px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-[11px] font-bold shrink-0">복사</button>
           </div>
-          <div class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug break-all select-all">${escapeHtml(p.cn)}</div>
+          <div class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug break-words select-all">${escapeHtml(p.cn)}</div>
+          ${p.ko ? `<div class="text-xs font-bold text-slate-700">"${escapeHtml(p.ko)}"</div>` : ''}
           <div class="text-xs font-semibold text-sky-800">발음: ${escapeHtml(p.pron)}</div>
           <div class="text-[11px] text-slate-500">${escapeHtml(p.note)}</div>
         </div>

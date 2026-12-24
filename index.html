@@ -202,7 +202,7 @@
 
   <!-- Flight Info Boarding-Pass Modal -->
   <div id="flightModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] overflow-y-auto overscroll-contain shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <div class="text-[11px] text-sky-300 font-bold">CHINA SOUTHERN · 직항 (시차 -1시간)</div>
@@ -218,7 +218,7 @@
 
   <!-- Hotel Quick Taxi-Card Modal -->
   <div id="hotelModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] overflow-y-auto overscroll-contain shadow-2xl border border-slate-200">
       <div class="sticky top-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <div class="text-[11px] text-sky-300 font-bold">택시 기사님께 바로 보여주세요</div>
@@ -298,8 +298,8 @@
 
   <!-- Show-to-Staff / Sheet-Synced Chinese Phrase Modal -->
   <div id="phraseModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-white px-5 py-3.5 border-b border-slate-100 z-10 space-y-2.5">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full h-[72vh] sm:h-[78vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="shrink-0 bg-white px-5 py-3.5 border-b border-slate-100 z-10 space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-base font-extrabold text-slate-900">실전 중국어 · 현지 보여주기</h2>
@@ -310,7 +310,7 @@
         </div>
         <div id="phraseFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
       </div>
-      <div id="phraseList" class="p-4 space-y-3"></div>
+      <div id="phraseList" class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3"></div>
     </div>
   </div>
 
@@ -1914,6 +1914,8 @@
       el.classList.remove('hidden');
       el.classList.add('flex');
       modalStack.push(id);
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
       try {
         history.pushState({ harbinModal: id, depth: modalStack.length }, '');
       } catch (_) {}
@@ -1927,6 +1929,10 @@
       el.classList.remove('flex');
       const idx = modalStack.lastIndexOf(id);
       if (idx !== -1) modalStack.splice(idx, 1);
+      if (modalStack.length === 0) {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+      }
       if (wasOpen && !fromPop && !isClosingFromPop) {
         try {
           if (history.state && history.state.harbinModal === id) {

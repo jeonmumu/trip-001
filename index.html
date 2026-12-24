@@ -248,6 +248,22 @@
     </div>
   </div>
 
+  <!-- Harbin Weather Forecast Modal -->
+  <div id="weatherModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="shrink-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
+        <div>
+          <div class="text-[11px] text-sky-300 font-bold">HARBIN · 실시간 기온 및 일정별 예보</div>
+          <h2 class="text-base font-extrabold mt-0.5">❄️ 하얼빈 날씨</h2>
+        </div>
+        <button type="button" id="closeWeatherModal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="weatherModalBody" class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3"></div>
+    </div>
+  </div>
+
   <!-- CNY <-> KRW & 3-Way Split Calculator Modal -->
   <div id="calcModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
@@ -267,7 +283,7 @@
               class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-lg font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-700" />
           </div>
           <div>
-            <label for="rateInput" class="block text-[11px] font-bold text-slate-600 mb-1">적용 환율 (원)</label>
+            <label for="rateInput" class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1"><span>적용 환율</span><span id="rateUpdatedAt" class="text-[10px] font-medium text-slate-400"></span></label>
             <input id="rateInput" type="number" inputmode="decimal" value="195" min="1" step="1"
               class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-lg font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-navy-700" />
           </div>
@@ -488,8 +504,13 @@
       expanded: {},
       hotelRationaleOpen: false,
       cnyRate: 195,
+      cnyRateUpdatedAt: '',
       bigPhraseText: '',
-      weather: null, // { temp, feels, code }
+      weather: null,
+      weatherTodaySun: null,
+      weatherAir: null,
+      weatherHourly: {},
+      weatherPreviewMode: false, // true: 내일부터 4일 미리보기 / false: 실제 여행일(1/12~1/15) // { temp, feels, code }
       didAutoScroll: false,
       syncStatus: 'snapshot',
       lastSyncedAt: '',
@@ -526,6 +547,8 @@
 
       const savedRate = safeStorageGet('harbin_cny_rate', null);
       if (savedRate && Number(savedRate) > 0) state.cnyRate = Math.round(Number(savedRate));
+      const savedRateAt = safeStorageGet('harbin_cny_rate_at', '');
+      if (savedRateAt) state.cnyRateUpdatedAt = String(savedRateAt);
 
       const cached = safeStorageGet('harbin_cache_v6_' + state.sheetId, null);
       if (cached && cached.data && cached.data.schedule && cached.data.schedule.length > 0) {
@@ -1027,11 +1050,27 @@
       return '🌡️';
     }
 
+    const PENGUIN_GRAY_SRC = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAADcCAAAAAA+MZBdAAAzfklEQVR42u29d7ykRZU3/j31pM7x5jQ5MAzDyJBGEJAgKgbMuOprAPU1x111X93V3VXXddU1r4so/gyLi4KKoBgWREXywMjMMMOkm3P37fzEOr8/Otzuvnm4OOqH5597u7ueqvrWqTp1Up0ixl/vI/AUuKfAPQXuKXBPgXsK3DzPijY/PuE3n+yHntrEV/HhP2Ht6p8Oluu4DvmNJ3cinoxp6RaKDimqwqYbjdcNNP3FrzmZz7m+oF8BAHgT3PXXw1CcmZIv4qv7YtQX/ysB506XotFGruUN9dGfBtyTy1B4Oh9tqyBxx46N5gPPiUJRbeOvAFxp0t9XplrpgV/ee2zGE9an3wyo7l8BuKlSexlF/w9+8pjpi2+Rx9ENgP9Um+uTB84b1XsIAI5cd/Oo0bm+L2H/tPD65wDw9L9QcLmiR2rEAKyRZAQAUv91/Wh4x7ZuzUzdN3D+xxQgT83725O13S2PWy63dXdEjRiymPW1l8Y6/ADw43/dH9y4s0NOT6SHxtpu3gRgIq9JkGr4/SeKabndWZWtoNqYHEyEy6stLzp0ME3+8/e9NWf3uOMjOc6Mu195caUws+eaRceX0Fev8dUA11xX/ecpSla+y/tUAHvetTd29mk0MpgnkRvPvfyr5cK1scjNBFqbKpyn+hOftEuCWwxMc9HBHgGYuuCyAHvL+yfWXNQ+eXwGgorTmcRta+Ystgm3a3FsDaLwSmEuyVBoic91j60IoP+NfZ8q0++7H7BOv5D3jUkBWHnTefMagDiXzdvCiER9AEDto5nY8vUjmjPwvFh/5gU3+wZT09gtOk1MA0w/u+de+1oDwLc+6J193vTBgiIAzpvmljfh8fsePDSatTxSAq2bdj9zA4DW0dgipKGFuwYw0RKTVp1nGlJD5dTcHC00bcwQCHsN309veiVww4fk088aOCwVAJRzLfnCX3z3gWnofl9MhWMd3X9z/PIPd0ElR6uvfdFV0DjQ5cL05HHL+rZ5qFvAflb/xj1n3GL88mrz/DMODhMBgJv2MhQflsmOrmRQU4ikaw4/PJP+8puA0Whg9baApgJPcBOvryyvCeDIkdZNhx7dF35X8bydeyfLKhwV4Ek5vWlTp+GVipbLEm7q2HTg1VcAkOqJtbacAqsooaTbAfw69zQlNPa9fSNnnf5wWqkwGkfmtU1bQvmhvO1KYqeQLRRbr3nVDjB5rvaXIH7NqAZg3hxYk/Mb/21vPfOPM0p5npBt5ft2amOHbRBBOKVsoRh+1Zs3AiBMhOkvAFwp3QPgtoc3xvo1cpO7D84ILq8CmXHOSwznmARAXrFQKMnLPrCzLKmMyydTK18lcIUZ2akBxS+JbdmCCv0ZIymlusYL6tnFxyAIAOxCsVDq/LtXCoDA6aK/489eKyiklaQPAP5rz9qeAxLyzNK4UuNgYtOYVdbgyCxaeWf3ZzZWWZBI/rnbUMxJ0VJWSu95pfn84COi6G4ertNHheTyfkmlacv2uKujd/f5ZXzjonU1tYBVBycnzZZg+d+Drzt09tl78kJGs/NuusUJPRLQqJBKleIXvu0sABhKBP78KFcby8JkJAEmwLzzpt+Ob312/1GFBcv5hprVSFCBYhjCmnj8eOAt7zOA0nTPYuLfvIRbPh2XCW6BCnnSLJtJCjdf/4gT2npebi/XF+aGrVWVHoNY0QLRYPaBkas+5wP6Y9GlG8eqTUumJnmuYetnYhBXvnBGAy0AE//4C48gvvGU1qn9dr2ozY2SA5UbdB3TlIFiFrfuZHJHtY6m1qhhcBrEzabOzPkd3CClrHRa1tdUmGgLAsDBj//MS27bFs0Pjng0n8ZS+1KwVSyYLpPiudhyYxsATFjdYtltrkC7nAdcsxLRNJRg1HSozEyXxiD5jU+PRbbvjOUGx2zRQHieI/NlZmwpVEXf3ld4pN875aMXMEDpTK8y78CXW6OFFThupmOTfncClKs0ly50CQAjH/6RsnZ3d3FgxCZaSNOssZ9UPmgQsbp+q95//1Dgne/RAWTSvcr8pGgGt8JtYWlwc5or/zNd6iYAv3/vwfDZO5WRY0WxiBZNlWooMDkQMQBG57oO675HSy/8XBJANlUxTDcpo+V5s5ii3DinmvnFie5zqWI3Abjh72faL16TOTxBhEXBMYEILDuGj6wrm7xaN/gfuyuz+9peADPZvpO+z80OS3amlwD8xye9DZdEhg5bYgn7BwGZgtB8urrufru8tcn2Tb6hX43v+MYmABNe55NgmT0xyhUnehUAH/+c2HGRfHyY5mNL9fUTg5yZvOupwd7E79YaAGTXBgh16vaRU76zAcBQcMXqwdKjcULg3KFuDcAn/109+7zc/hlB3GxxKOOp/SlvfmbRsSy5djycZEBu6ZQENXPr8M4bOgB5vNO/6pQ7IYfLaKsG4GufUc89f+LBGYXmqPgEAhGIUP7DDDD7o/5QPDxQdAAQsgTAjTy7fc87i4DoGpWrDk756MrfmRZxAD99vzxnd/8BTyxmzKD6PywM9rSoDPkAqPlIkAEv2DH4aOlSQPVyoT8DcGaqi4B912SedsGRw6BlhZZUiasrtt5iABw4HQOhAMT0yJrwwIMbTwECU4Z20sHxaLsGZK85tOmyI8eU5bI4QtkequqkMAAZjw+NW2QNjvFGZ/DBK6KAMRFbHX2uVnzlDCXltAP44FfbXzp+yJjH5r2szhErmsVSAMCWlluOveI/CRgOR/4kDIUX/OhmWwHcfr3/GZlH9WVZE+fVWMgzQQoRgQ+bTw//+HYw2qZ5vsGa85kX+7gMcLRgA9NxAaQ/Zm0L36/TvI2DGsUVmrf6WhlyDrbusP6tQND8M/OVn/uZG2YFrQhcY4whc72sblkRZnx5X/v2h9go/1wFRACIID3bdiSobO5qogUzmLlBpiaROX56+57/AZDMMDNzY/H6wpUfqe5zffXcRMb5lNVmpPVfjERCUhx8bv7ZM8djWlULqRVx87mCCxBD+MJhY+HKy3orPMchTSN+2vAvttweBkYioSUUMFoJc1GXwQrq6rPdEBO+OLVd69e1igu40iBxaSIbPmXHxna/YqeP7dt3RG2LCtnkFGKAyiNKXJjIK362kIwd2dpx4MevBmKpUKOgM3fSNSmbtCIXFqiZgzewyhgIj/w4vOUxGJW1U/F5idJofsfLL11TK5954Mbbx7ojPE/dTAC84ezu5+1IeMN3/vBQb/spo997hYbARL1Dq2l1ze++ewIurKbq3KE1BLz1u09LHFUjoo6uxJMjp7372U3++/1fvDnco/C8/MQ+0vmPzy2v+JFP/ff6c2/N33j+rFd9OaYhJl6CVYvlSBa1Jxsi4ODPIu2DpCq1lQOQdzz1d7e8oDk2YdtXvx0/aM3bvnt454+eV2m86/P/cHRgQ/EHAKKFJr67uFxAtIqCcz4K4Pvp7oxLeh0bI/dw6Dt/G5znhct+tPtgab4eHN/0je5Zkr79gw8mQr9NARo5J0srMBUNyNzii00LodVJx96RrhsunP+Vrm8957A9V0CZwhfa6qfFu84/2Dr4BwD+wskClwsBuPNozHKlWs/U+hP/39aF3gl95RlHqwZoqkqYzsg7dzQsReUfS553B4Bg8WSBK4UA/AiBPFiriwoYd768eeGXgl/oGKHyg4oOQRMbrmlazptfPqE/aAGGyycHnKUowOAfDM8FzfJAKo1+6LzFXuv6ZCZHDWzAnX59uLnUa8I0MAAI4ZwccIUAgN9P6gRW6/bHoYveuPh7l714UDYwuWzLlXMKbbjIye0HoJsnB1wpCOAOaIIxq8dR3vvQUh7M9/nTDZNw+hltcwu9iOSjAHzm6h2sWAE4KTUg86Cmg6DUGVQu27XUm+tfPlbfX8+8DADwu7de9tXZb8/t5scA6M7qhV8uA1y1X6ZKwIERTZGM2pKjkvl/lq7idUb9qjPDuwAUPvCKodc+e7aB5FnesRKgeYvoW0trnisFV5XQSj4AD5qqAFGNcpTeeO5S6iSw+YKp+rXb0wVY7/vOv/zo1evqxKALxdQ0IMhr7vryCckrA8fM1Vli+QE8RCrAotael36mrwkXN7uJGLiy6M2KSsV1OjB6zxdeL8q/Vrq0M5wbB0h4i3bYyhZlfe8azfaNw6ouSbZan1wNKB1UVWKm6piQ7V3U6O+rxb7dc89VHbUvdscLUa4G2VlrAPTe3l6Vyyuv97QenQCTkE0idrmQmbOEP+KMCUNOhhMLKfm0MsrV5pgrFGB4RFEAVIYcQCm+vZnSlf8SN1304QfzMusCQPvWbLWrYLcbgNIOBriOzJFOJw2C6s2SfJYOUxNaS9w5Otze197Za00vaOppIN3yg0ldBcDRvE8BQ9S+Lva2LDB0m3/69euv7Uykrz0TAJ3xQJ2OFplXWaRWLwNAkfVzoFJl1u4D4I+xAUB09ke05agx6rINV7YG4IgTABOLmipl9ikLvRx579W/+X1qZ1nq3O7WmaZ9878QlTkAQgIo5F09XC7mWpaLQh8AcFWnig/1KdVo0kUsiOqy1TlbA9BPTWZYt3OR16MveEH137Waq9dGrEHv8zJTY2MT2TMupyBZAEjCHRVh1RpXu8idKZKm6wgqgC1UAHAUgYg31j0nsHXuClx+eJQbADBCok53Z4JMzG7yUyyEqmrafKy7LegaVTuZqNYwM3j40LH+sem8Lei8SzQfOeWdZzQSBQLxqSHdDnXWJmDRUAGgEBRAvGAvI2p/+eCkAshJUuosEwSWtbadd9ypCkXV/b5gKBKNxpOxeDxWU2CDQW92RBwAIw8+vPdwqgQivfWUnvThz2swykIzFbRybErLlNZe14EYA5Cm6YYNwF9adXBmRojqQqywcbtWQBdpchV2Rdk26am+cLx13VlXBgBA1ZzqoJAoACPPHXbjYdcHOJs+HQ7d9bE4ECIbACMTBdhVCS1zFwnbHjym5W3sywfHBFhFQQBYVvkJqanq79oXbruadn7C+fA+FQCLdV4h33/oD99IXl7TUyt9VCaA+OXXnf6tyNV366BcIKjrngsEytPSsVTASbdUOFV+PG2yEmxt0QFAidoRHwNmdFXBQQCWXe7i7D6rjs0WCMN+wRl42cMqADb+sbVYyD76n+8o63qeTRWTJUM/Bvif9XV/H4UZgNYbhGMEgTBNAQiOqQqgJRUA4KnHUpFEGFZuzGndHAdAYQ0ExNIBWj1wZVujV54eNXDkH/Jqe0HMkP/7QvErFQA4kjTUyBrgBWUbsm0FIbhUlL6AahyRAm2hP/5N4E4d8HqCwCM9IWBr9I8TbVDWqwyQCiA3MlhYc0Z53fLMsd90n64DfgBMgcKipy1WTLnZeQ9Z3VI4ODRZi93qTo7e/RwxoQGAfcZ2lhK3BrvLI5M1YyIzWor5x0sJfSCdxPreo3dAJ8C9BDD/90UEbDr1vrteOtulwt6xUPfaQGW3pXh843237+oCwI5KiA9owRNSeXihLU8VZfFKehWTIfszj9aKJHY5yvSkygCk9iqhaIZ227nJMtUnLBzt3/7Bz37pujcqQxOHwMFnW7oOoLjz5Yybh18EQLvUuaWqBjBGfq1cctm2QJ1AFbl4457fpcFckIDaM8VLqT1iOQ6sWhWqVmGVLpUdO6Tyz2ZLXKUAxESQxTdcAAA/ffB1lfqOWUfCH/7IeXEk3vqdN2of2E+4er0Np1Q666sxeuT/vXkTAFweuWcEgJdl0Mh9p58dAXNmMl+zwmPrxW33HSeKqQB0o1T1A9HywTWpEah6lSRg+MouJHaqFsujytbZkbvweaU2UTJLRXrbRwjAkQ+94sJybekfWOd+4izT9jg7Hn/HV9zn34LOz0X057zzm7du9m5+0e73AgC2bBu5H8ykA6l7z1wDBnmcCM7anz2xYde+YYLMSsAwKyFRc1xcNYPhR+dyDmqMt6r43vI+FeLG0YAKAthXnpWHW69/wawnRpx1Z/F1uzq2POfDr1YB3Pva3i/5iUD299926JrXBQqPexEm2yf95/d/vm973zl/ONQW3nvLP339bz5TDgZWDt/ReTkgVNi/2bSBiQu27hd1NnOSphHYt0aFohAKqo+adjxq/KgupsFV1QgCAOEBalJ6DDCkYzCA4dj3NtZX1/ntN1/7f/9hLQA4B7717Wd+KcYg7Pn7+856z2bH1bstBiPTxtr7I+9uf+bZP/n+bXe7wdP/+Xzkiy4ZEfVMY7+nAKCDvlNAchpzAm/IbdEOnE4agELnXC9Uk7DJi3t2mKqRcNNqFHjvNxMRMIF9EYbI9n/z8iZZvPCf12e2bmnh0f1HOt7+Gg0A7n1V8qVnBVwGC0iA0EKTCv3b0Z91ACh6ho7MWFEC7N9y9JLYnUkA7s/O7AQKVqJ51VuuR9kHnpEEeJJal4pzmCeQsNm9V/lCs8HYDK8cgGd7BDn83MvrYn6tYtGSwffd+ZmNB395x9h537zrDRqYga/E/la5MysFICUAcF5RPOXq8VsAIBDWkT6aZyFIlGbaWlKjADAj2qp2jXq9REKRkgLteyQAM8HM9bThJfe5hams50DYrrtSAAxphmB6V9cKeFNpi0F6KJF82csgq4NGAJxA6juet7El6FMYkpkdUpXs/7g1oXjKUxgMCPjDg5MAMBZWmBBs6lxJ90NI9rofHusC+awAmi0cJ7yJ6x6ATS2pstJJpl/Jrj1j1heSEgRGqTjV0i0a58Mrrz72zl/dKFrbkrFoNBKN+ViE7v/88Y8+rzqnjLJfX4airIIBFI89zWMVTUkOPMvHEEKSmhjqAnQrsHoSiiBbR9uWu1ydAUCWwsUzas1bGVH24QoeF92NL17xmm+/4crzjg1NDxctx/W1nbJz2x3XJW+4dNaZwDMeSAt3akVLCQM4kOixxNyg2ITKYCLPCU4BUIurKX4ZJR20+w4rUJ7oJb87e+BBNUpVvVhkOhsXsvi4+bUrLtp1OnueY2Ynj9xxm296y/fWzXZeXdNpQ9FUIJcyYoA9+nQ599gFkQAgpJAeObzKKg+C2Shw4eecijGECzw7b9S+46YAAcwy2sykfJ9v+drBF/RISbqRWHdO6c6fr/uvdQ3d0yua58BkXxuQUsM2XEXQnDPkrq0ongNXpWWlr1iBr8DvMHDaRrsahW7ZdRMjtKUnIJgZRs9cq4r64S+IL9wwCE1TFU7d8duzv37a/CLTQ4VNESDvdxzAZXjZRg7oWEUh2CNPASBpNSknVNMP/+V7S1XjldJf96vW0WY7HmnGfNYw7fnbf3Ljl7o2d+nZIwf0171+7QJN3MHnEuApJUWRJEmEqNETU5KSwVBcAJq5muAQzvqBl1xr2RVTj2/fSFfdxBE+38JUX/Oqy++989B9Uu941eWbFzpXdvi+xCUANNsBFE8h0TBQLAtOWBJL+B1XhSZXFVwwJQW2XnJT1TZjjP/2yuXmpAmqdPll2YwXjBl6y0KN/nDq0lMBRAqm6we5UlHq5ErpeppOkCVPMeCpILkqa45rpMkBeGuwZJdlVFX+ZrQ4r1dnngqM7hY92Nmb9MW7tAWUx7H/MV6jAIgh7eaZpOc4UnLl8VyXBYGdvIeyLL06a65WS3wkCux66bcKelkwi9zxCrcrsPQJsLItKRy2bakZYqHa+XPHz3o2AKjdE4mCDEgSkERQiMEepCRA2hmThKsogOSFDM2L6nMLfqGrOQDv7iyVyiMXmL4Z/fmGUwXMjd4IrnONQA9F/ITGkMPZ0jd/V3+nnxnAOtN18y6BpfQctm3HcTxPQsp8OlVUhDYTVgAVOTDPPY6zOLhFQhKTKTCvfatbcAAwi+iPDyqDqUYBjxqimmhuaGn9r8S10o98IvvcZ5c/hBWbHFMhIiIrbZpFWxKxJ7MFyxVdPjnaA0B0pCXRPLkjFgPHzS6sum88A6DM/6pejkEAh8wv2BgZ8Rb2qTZVyLxAkK977BOHNnxUMLMnoahFQbkCCWLWOZd3iSTA2ZwnwRN03NfDDCh6sak9XpJyTSPRoNwWQiB847cXxM1c+YRUcs91mpg+lqtThRevsLlA5XNp4Iu/jn2uF0RUtEDxaU3lfGomDSGi8WiAmF3XsqViaJo2M3a24qYZ0F3MCTim5XPL5mF2DcD68dq1O5RSngBILf7dHxiK2T9sV60v1OxDxiK6cfVTeuDr39M+eRGDwUEfsDFd9GuuZxenpSoUsFvMplMzDqJRxa8eOTMONUIMW22eY03P4ucKmumQixBmvtzWFo5MFqGDCRruTpwquZRlQzSbMKonXhaZF+UwidGJa79NH7m6ckqGgIA42Ob3pAfPVqR08rlSyWVIf4ykf4B3EUiAvFRSoGm1PyGjLAO65kCuSTw8YIV1gCP49/wrPc8dSydiy4kpnusaS2UyX7gtUqqJpLKka9v0R9dHi5KFnWKSDiSjNV8sTZFWOH4BeVkjAGT8yhK9XdmJkIKhQv/l0HqWvp54dtJWFCIDv5vaGZDk5bJSU1YyDwDAnR6xBv/pzs7XZA+8oho1MU0+JJJ79SgDkAxm1uF5nuLTfNZ9W9fDTlEAKKr+VQVnsQ+UvnWdD4z4mriZLkpVGMZDD6zrkSAvnzWFupLwH3t6OKf85mNHtl16ivXoaypSndD8ChDgA4mwLqRkJjCx8IxgwD/14LqdgKIHBZANLOWiW9m0LLYA6LL37/YInrJu7eTAyLgW8HUcf99LrkpYIHcmY4RCS06XKrRMxjRS37wldNH2iOKp1bdEEJB7bv1F4sqtcY1UYig6FMGeXRpLnbkWAAUAePaSB+5WdJbHGl0LyFfdH+nZLAFA+qLewGODJZ/fzax9zYVBW4IYpAaCfn0poXX6nnun2s/p+821I1tO6/QrfV9t+3aN5umf33h/MRDo2tLXGkq2R3RNwM2MDKRHD/3LqbUKRgPRVQU3qcaB31x1fvvvN/cwGNzqY8G59JGjOeng1BfubpGeZDCgaD6fT1fnQzh1aEpLhn7738ejsWy+51hyR09YkWH+9OdeWClw4KYfHxFt4YBSysHnW3Pa2rihOJmjDx02Z1Jv/QQAVwWsKX3phBwrmpZ2BODrwt3q7uMlHwOw/ZAUa9thjT5+ZGLvnr4LnrEuorGUki0rQ4qiapqqKKJsj2eWLsau+1laEAVzZzy3y+fd+/21F4cMltB+VPrR5OYWzU4duPMPKf+6LWvMwxOOAtt6ZF8spsLOz9hCBAoHADiDuvAotoyjhCui3FCXwNgFfTslwSsfKYiFCMSs+AOcGjo2MOok+jZv7GuL+BRIZpaS67cgqRz5iHnJeoNm9u4/62mshoK//+HL+jxm/cjtTsbVDOFZtppcs6HFHpu0ped4ngQ8yUSqqire9NSV1wHFYsJRl7Wsl5kCEgRADvUSDl5y5kY5K1sEYhpLAFD9QcNNjx8/Pp5lf7Kzq6s9GQ36NEVQ9XgLSKTe4lzaFoQrwoXb2k/3KB64fuIqAbJvPu3xoe4ZU6rBRFdXID84aRMRU0WXA5GikD0zXbzuSqaUiC2TGCugnDsSiQGpy/xP92ZDtkgNBlRIEAOKYfg02PnU+PhEKmeypgcCwZA/4NdVBQR4fOjuXtF7SoylkvQdCjP09tHPP2ubpx4we4/c+6KQC0WQmx2bcuo1BwYI0naLmexLvqoShtr0OrFgZWd5GtM3VE5DA7CG2sIAEmf8pGtN2axIrJPjZvKBoMogJq9QIFXT/Gs3CnatQj6XyxYK2UnbdqUkIUhR9dPI3GPuiCpKxj5lJkd2tufUB7bA6wzaMe/eTr9PdfOZvBSivnUm2LbjlIrmFZ/WJBVIbxAnF4mQmvegUlNKEQKA0kiXH0Dxk7cr945tjrEEmBK6WTTdbN4X8ImyhO84gBCKoqrBqCIIzCylJxmQ0pWeIib33dNqxMB5L2y6VIyc818jvRwlGyhOSBC43ixUPmlum65jlizfOz7gh+Dp9vq+8iLq3DyJBOe4ecrb91ivDqbj774zkAiMD/RtCYOhaKzrnlWyCkXd79eIyzTmatADBIOorHuTBDM8Qb1HDnR4Csh0JeAUNrQd6GNmJ2fpJOYLoLRKnlc0TT7vg08HgyaCRp2XdHHLs4pluXlKYz06QPe97fHEObnJED8+sHmTT3rFAFgJBl3HsvM5ze9XaqNddrzK2bGqTAip0Za7Z4IhBhwCUIxuv7foQ9E8rBnzMADyig4XSyX17GuepzMRJpGs7xqtwj7njPToAH759omOS5IHVC/oy+8d2N4jpkthDcyqGmDPddxcwOCKu7K8VhsPlzIAltzqG4gHqtlLbWfL/071pK3H+pPNqiYT4ObYzTjexW+6UAMD3oTSvrSesTJwPNxhALj1bbl1l4mHc37DttRQ/g/JUzqLxVBII4BZUf1cPUJaRlWfyIbBRMSuXbQp0Dm82QxUndylnsgRwzy4JxigOXlIycmz8Fz+yNvLVMqnotHGhCerIKGMhYMAfvHW/MZnF/eagsnQbTPmZH/XurktX/CHdSqr3DTfxkIsCJDSc13bYcGlsWKmEApUB77U3tvft/egP6jwHM+8k5fk5M23vKOs006jQwctl2zLBJe3OwHc/7bchudkH3XKvkdDNZGwZ36XXN/NJSPoE3OsM7VNlEqm53lSSqtUMgt5S4tOphOeqKxDR6559OcZPSj0OYvdzjNktvCMvweAUspLhJYRLbNCcHKqC8DAW6f6Lk/tl6IyZEpAL+kJJ3//Y2v6om7W59fEPMfXCQCpKkEw3JylhdcGSwomptY6vopg5tl9TIr0YqIprw9KRQD5YvdngwCPyVgQK32WAW4mpAPW3x5qvyy7X86mPiFNs0w94RT3H2xb0+7lheHXVWoO0AGBNa38VrcgBo/YSmLGsX0VDNJq1V/xw2nT0+uzhDFxwQKhUNA/swHAmH4iKQeXBiezfQCu+0XkErlfNqY+8em2pUUj1vSov7U7YReF5jdUUR+80mCXYg8MCKb4kOPUOKgVDWrPuU7NefUubrJKrgCV8t5HLwOQkieUTnFpcJmAAPq/qJwbe9CrTp1Kz5n8hm1Kv98tDR73Jztbwo4QiqGpgmZ5y5x8Tswhp+TKSgIAcrWOo+/4b9cpeQGlylsd02ECmdnS294MoJhZgycHXL4dwDdGNm15xBHNa5mYDMOxXCUUcKzRISXa1hb1WUxC1TRFFdVMNtUhkZ5j27ZAkIqeVKu2Ztl57NRzfmPptuvTFWL2HNtlIsDMFF/8EQDuWI94csC50IHJm/1P688pzcQo/9E1z7ZI9/ny10zsfdAOxBPRoKEIUkgIElRxlbMnPSlBIK+UksXZeFTptT9kvuQOWyqyWFIIUnI5v4+ZLV76WR2QQ60nmD9+SXAlA8AdAxuMw4LnldRITsb8Ps92M7tezaXRg3sPHM4JfzQSDvm1CvGqvMNx7GIhlSrCK3HNv8BOW3Hwso6UqxDYnY09K+YLl34twqCRcHhh2XfR/U5dynxqGmC6izuGGkL/ZvMQkDPmJkGaXnJereXQs/Zyc2a0v39ofKzkkqbquq4pRCxdx7IsG5qd6I7H7y9Ir6pdwYq5h7edf6NlVKJIy9pUvmA+/4tREMbU5OK7G62QcnXlnSCIj+s5RczBxgKgwqgbZwJoeusVRtIslhwkW59G0symJlNTM7lCyXI9CC3oD8XiiXbtH7ZtdChQ8GY9Q05IP4wrbrLrjmSRlyvZr/2En0ETXnejrknLt2kvzVAE4BZpolWb3bkq89EsJuX0tIyqAOCl3+iDYUSlY1qm7bKIJ7cQAOmVF5EihADzjHBcT9FnpFeTPx0t0Y9zO6YcnaspMIvFUvijbyImTFg9TAsSqTnt/dIZuOfJGKQBjj4nc6aWpkJORHRSAJEPXFGmpmEAnmtbluu4shxYSyD2PEBRpAuheaQ7UnKVi3pIDqLtzJ9Ub+ths2Q6Z3z8bIAw5vYsdhRpicTw6qLYGKRIsJKUbPmp7mcmgEPr9wslbEhFAEifvnH2ZUUxwoCUnud5kiUzhBCqUNVB1wvFR1nzJFeVILBsGXDVC37iMDGka9uW3famN4YB8Ijo4cXBrExZbSaz6oCw5eeuZxtcUw8r0V/r+82IzqQDkOlniTleWzG3dsc1iFiR9el7nOSBQvTskFMiz3VcR3Zcec16ALBHQi2LXWzxRLUCJl8BwNO/7LBpNAtUrrntfgaRAVDBuGgZG4/kogyS4ipcZ3hjL1HMRzf0Hcq4LEXknCue2w0mIJNqDS1GmVXQCnxpAOes63eF5eNGU6AY37SvYLAhAEpv3bQccHIaYVJdKh8HqnTSDdnpbt+2fW29bRt3nr6+3HF3nHvVlZJqZeAIirB1RF78qZJW1ETtbHO5Z3Zh417LZwDE2WcsxwbsySE92HBKDQBcn5cBtn9nx3dr4TcylUtEV06qpeNQmp5gFsBrekq2LFJTzIIY69GKigbA9i5Yli3GPRz2kUrcEMDhqZgGthr9pZpHsp/XRPGEn6XBhYsS6HqLW5TWnJw0lt1mKQRQvm378sANxkXVGlGTvqUQ08C66NgIAHjZ4RH0ta7GZWDLiMgMzAB47TmFAhVNapwelG6XJQDInrasxKKeNR1jBqQQVMs4zZK0PNDZkT0GYOZYKd6XVIA/CTgkch448M+RUokKFqHB2l7y+/IMeLlzltWap5ZdpZ4QlQCXsoKnOUBwrXMIgBdtX7Vc8csAJ2LjAO/6e6dgUb7UxMCsoGkDDu1aKgiiTKbg+Q88mHcUVoWoAAOql6Bs4IMADHv1UoYsx/oVzeXCjGuOfg1RreAFZjtLgBVIlXQqtG7BcuIYDDrtZ3feEQjnfELUYZBCA7BeGZACurfEnVEr2BGWtW47phwCfezlxaxNZm7WkMKAJHIJ+XWJZdANUOnRHWfko6m80eBRdjwfgDX6eB5Q57rVaOGLhxZtbf4sidz0QW0bZUD/zAvymRLZM6WqH4IAMNuQhVNndwnmxrSI9bWVMo8mJwJntMVrmUoBsCgU+gC0+dIpMMGrd6Bxc5ZEmhMpx42t0eLgiJo/BEOjAIJffq2ZLQou5CTV9ilBHtjZXmcDp/qxJ6rf0azBlJFtYVaZa9OSNPw+uQtAIlBMgxqzasyNuJoj/VJDiGND38UiVK0QjhlIaOMAgp/9RyWTY7Izs3nKXEDa6qb6sa6zBDRFtsmjvtGOuGf4K4lLSKhK8ciN97YnAITD5hQYDflQFgxhnP/npo9iKRdWJTatFRMMFu/8Tmcp65LMu1UbkQ2F7FDX/JQqH/KsA9eXf/xF7kQsRooNRdN4es+Pr79h8mVTxwAYYS8HqmXVmGcWzRM5R4sFPKpL6BG1PPLtg5kYMSku3JmoLkuhitWxQBpZyURz8ZqJpVGU2/Sv1HHfvnfef8DigpwcHErZ4QsOZNY8tncDoIVkHrMpQyqXWlBDz3gxPwjTEmaGubkya1KSAdDdr89H9Xw+LmxPAYi8KUs1YG30zSk+r6Sb1NZrR94iY62/ujXslFw1/oo9YztymYmOgwBEACUAtRxE1KibNglH81qKTvSiL+n5gMKHMy0+ipUALgUJbOUyZGhk9SyzEooCa7OcXb/jkJddu32/3nukfyYUGW0ZBwCdbazqbcvLBueqBOzZF/KBEZQgW6rsuDlP96vSWckl2oEA7GLqnGF/IiakKaIZo3WyrQgACrx5WNqTK35VKKcAmHBVqjbvFE03b6shTWHZvrJGOZ9rt9tcS7Dj9aWVzeqvT53lB6uYSHDZlBMegLWGaVSzdhLZBUcNKwZ5vDIfjOdOuIbXPez4LMc8+07lta//44sAwCEdq3rz8bLBaVIK7HjBDez3qSBmdkwbRkgIHyRWplh6NKHbevdEoW30SP6Z03xFdDsAcJHCJwkcaWYA6qfED4u6oQDSk6T4fST9AlIJr6hNyUrxvs0bfzJ4der7L2r7UDWpoJ0TUQDeSQCH2EQfEP3KS3/w4JgFFsJnaAqzEQBBWdn94Kp76q78i+LPi5+lv8Eva/GuZlZPAPCUFRvxFvp9+eB8xlgHgIsvPnbleEQnIYiZldAJcAA1SX/XkrffY2S0er10esbfUraorNQytJBRepngmABY5f+/PKJrejlJnhIpD7NcmQmuNUEiBDQt1aP5tjjALJ5QDkha+VZAQMot+24/9S29mq9PiagAIKTVWHhJWirzNXvIao8BrhCL54DkJ7DmmpMuVgyxZOd7AWDsk98NBPLVPqplp4/MNrzefFvV3Our6q/LqppkCo+5m3QmW5kLpGna8YLXXzXFXy4V2FZLzpCOEVC4/uv9oV43z1UbqyAACtILKlzE812NTHMFQnf0AE4DYBoNnWl0pDI1R0yiOVyKVsZQyq9bLYD9rv/xt7T7CmrFP+O5BjOIaLTeidAsOjcGbRA1mQwqP88MHg+eAcCMz5k1zWNdpwQscFHXMsHVEkuQAuz9abwjRKzoXHHSmDoIIHV4Ib7WmDlmXv9T5YxZ9kBqwykgdn2No7pwNj2qt1XM2/qiDKXOHiIBIOsaUWKQr3zHBMEu548L9C+w2Bf/XGdt4XH3XntXGLCFWHCFMPPKtp1FwdHssUmFAWxMFNIuEQsFABETl1Pa+4+VFtAGFz9gNrtEpkrph/VnASgGF+sN0eqBqy8nbHDvpaVUZiZbqIt1cAhg/8TwE5OTspPaA8N9FwAorua1SssW5AIFEL09VrJdU85Oei4AYKP0yBPqRH4E7s+tS5OAy/rJABfOMrDtrWZeinoO4RQJUPS7n0gfckOu9vBD0asA5Fb1Ttllg9N8OQBve2Y+1yhrFW0iit1bOvEupIY84d2Qu/gMgHORkwIOyRkP8P/H1jK62nU8yLmQkeMnPC/dkVEJ/ff3hN5CQEFTTw44NToOcO9167JZj4BiNR5BZh0ylB+dWPM8cyxFULLfLF6xG0B6dW8XX4FmGBUpELZ+e1tmxoLwipWj/CSzJrX8fPoEGpfZ48O2AGnf3tf5AQBF4TtZ4NBeyAG85YaLc+m8DJScmvSbzcUmb1kx0czJo4MFIrDx2xvx7o0AplpWFdvKLm72hhJhAMV/vdYNhCwnPnueSM903uZfVJ1jyVzdt9lz7VLJdstxptqx9w0+91s6kLY65hERl1TuFr57dWUmUHcoHmUCfv3xRzSfa0RmxQ4e/af/Uzun2iTOuo5pOa7HzFVXsSerWXcBbfwD+7be1A24A2uUPzXlGnrqDQdaACD/na8fF2owVEMnZpJfiwWDTRmI2LOtkmV7kqonKnhWKyqnCzFGP/JIx7fPAngoFm5WB+dNj9ekzjVoRCu723iOVjHmdSoAMHXTTXs5FK41zuNveENJqIZhaKoAWLqubduOV80JwlR3/WotMoqMx/7lseS1zwRQOrY2AF5yQq7kruMlr2hrVsgoPdNaJpjzo/eboXA1sxqZxX87w2IwyqHplXTIVKewcuXG1Xpzw6//Y6rrixcyAWxNuy3BOe3ygj7j+a46xhO6TxyAPSEqkaU3v6cQjFS3XUol/6PNxZwLZasXG5cvXAWxU21S0Ue+eZsMf/651ZKlKdGhLHOY51nb1KytnpBPJZc2EhoA3PGewUDIV61wYvsnQm7tvt9qA0IISNcqFk3Lslwm/ZSIBEgomPjFTUM+Scmt5+/eHiz3Lj3TrS+oWK/YeHliDiOemTFaNQCPv+f3Pn9Qr4STjJ/5sZBLs0lRhCK4ND0yODI+lSmYrifd+Ja1my+MSPZK04/fc++4sumZuWMDI6Z/4+UvKftCipM9yvJ3gdXZ5+Y+mXSnASD/7193dCOgEhiQ46f9U6tVJZjiZfsPHDg+ljUlhKKSy0IkN7ZFhbTz6cnJjOvvffpOIxiz+vc+fCQTu+D1FwsAGbP9T7gVLLj0RlsDALDnHYeh6IauCICn1vzdqR4RsZMb2b/30EiBlXCyq7enJxFC5uhjx8dSjitBRFqwZcO2NRrHogQhrNGH7jqgXPbRLQAGupWTD44HYlEA1pe+JLcOTpOiKoqiKEW66oxcLjU4MDKdl0brxtN3bu2OzYY+3Ps3bedartSC8XhUZwSjevk2mGwU99y4f+MNm4EJf3i1wJ2wisHD0SiA8ffe0v3S7dMH9g9nSyAhwF9TJbs2+drOOvOc7R1NtrZs9oJLHWaw9CRFghrK5yXFr+65+JIdn//NVz8H+MwVglvpiZBlPBNGDMDhNz64/apWK7z7rNz4yETGNF1m2IXtz9iwZX3HPG95cqoEj8Gg1qDCDCJmhvfitut/lhxAEit3YfHqT8v8TA+AY69+dNdVfimYmQUJ9lzJUhz95nk3N8iWtuV4EkYrMPm8w+dd1i5d5mCnLG/dfmJI1gf+/UjbG94SAkYjwZViW4h0J3KfOAAe61SAydc+/MzXRwKRSCQSCQd9uqooqqKqLUf3nrW2orGVsul0wRV6IODPBBQET7v3gUfS/ogOV/URAPX2X64hl4Hk9gfUz8YBmWqhldONVhNcDhHAfdcvLnxf0uc3NE1VNcMfDIVCfs2zFewxngPAyqSyrhFJREMBn65pSjYE9DxfO7TngUOFYNh1VQXgnp8/rB07PjQ6Vhz/465TgEkjuKgcssCUpFWclsMJP/Ctd5/y0YjLdYbx8hUlhYnPhH8dA45Hg3qdpMFDiSCYMPLTWx7KRTZu29AWi2ueOvDBgsUkSMreH24CBjq1RSX3eeHRCa65eQQ8AP19AulnTfzzdkewe6xyNxUxGEwg8enf33weMJrUK1pJuRJnJBFmEODtu+WXB8xge+/603p17dN/uCaQt8m/7sINDG+4rz4kCo3ODqY5knQTtobi6lJoaD4dwyUB7Du2LfTY1PDg1OhVl1lEYCa1fNOGseHXB88DFFuvuN8qCcq7RwutCpiUHTvet+eXdx08epcvEdKGwu9urWGZDlFDSBTPcaQ0p9FodiutwG3Mc7R+MEEQgPbIvnc4pqv6nLsuEgBDL/7qQO/T1ugSEWRQDl1peFntTQ/5YzoA+Hbvtg4/dN++sXEZ/dvWWs8yZh+ar27GgpI0oyG2c84sW64Lq3EiC3I0bPr8D3J6R9+Gvg8/cGSbCVV99Ft7SEa2nXNqxxRHAMg53m2OR7NjSjgkAMA49dTX2Kk8x2tmIXfK6iEsddN685pa+Hgd8RIKE8+rHk5TXVDzT1995gdi1sDPf1286E2P/uRgKZJIebfuAkaSxnzMwMxYeijY+IOTE+zabiixyO3hPE9ylznXD6wGt/SG6tLeem/77rYdQ4/ObH7XVTrMB2+/eyT0pqsJcrhngXHnQs7Rg/7ZWWOOhFVS9JWFsyytEJ2ohFKcbJvNBpd9/82m2veKqyvKip31hQBkrLZF7LGlgkWa31AUSCtntvlPqPerC262PXOS/IbCnhclgO8+1rqryaLqDPcssaAd07IlACUYXq3LR1dL5YFVtJhUF/UCssVVg3hpvG1Z7ijGkwPsCYKrPKPUMcvtHOH5ArrqWTmnzYeT/axC0O242RIgAFamEE3ALZZsJi0UAv4awKGYdlXV9UQoIvBn9axOuLR0PEX7M0OGVY0F//N7xF9cj/lkgnuypwItvzGxyv1lphW+yryC5prTbNOTseaY/orXHP0J5+GJz6mnuOVT4J4C95cHjpfB3k/Klvj/A0c/C69R4485AAAAAElFTkSuQmCC";
+
+    function getWeatherLabel(code) {
+      const c = Number(code);
+      if (c === 0) return '맑음';
+      if (c === 1) return '대체로 맑음';
+      if (c === 2) return '구름 조금';
+      if (c === 3) return '흐림';
+      if (c === 45 || c === 48) return '안개';
+      if (c >= 71 && c <= 77) return '눈';
+      if (c >= 85 && c <= 86) return '눈보라';
+      if (c >= 51 && c <= 67) return '비';
+      if (c >= 80 && c <= 82) return '소나기';
+      return '날씨 정보';
+    }
+
     async function fetchHarbinWeather() {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
+      const timeout = setTimeout(() => controller.abort(), 6000);
       try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=45.8038&longitude=126.5350&current=temperature_2m,apparent_temperature,weather_code&timezone=Asia%2FShanghai';
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=45.8038&longitude=126.5350&current=temperature_2m,apparent_temperature,weather_code&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FShanghai&forecast_days=16';
         const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timeout);
         if (!res.ok) return;
@@ -1043,11 +1082,81 @@
             feels: Math.round(typeof cur.apparent_temperature === 'number' ? cur.apparent_temperature : cur.temperature_2m),
             code: cur.weather_code
           };
-          if (state.activeTab === 'schedule') renderActiveTab();
+        }
+        const daily = json && json.daily;
+        if (daily && Array.isArray(daily.time)) {
+          const map = {};
+          const hhmm = (v) => (typeof v === 'string' && v.includes('T')) ? v.split('T')[1].slice(0, 5) : '';
+          daily.time.forEach((dateStr, i) => {
+            map[dateStr] = {
+              date: dateStr,
+              code: daily.weather_code ? daily.weather_code[i] : 0,
+              max: daily.temperature_2m_max ? Math.round(daily.temperature_2m_max[i]) : null,
+              min: daily.temperature_2m_min ? Math.round(daily.temperature_2m_min[i]) : null,
+              feelsMin: daily.apparent_temperature_min ? Math.round(daily.apparent_temperature_min[i]) : null,
+              pop: daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null,
+              sunrise: daily.sunrise ? hhmm(daily.sunrise[i]) : '',
+              sunset: daily.sunset ? hhmm(daily.sunset[i]) : ''
+            };
+          });
+          state.weatherDaily = map;
+          if (daily.time.length > 0 && map[daily.time[0]]) {
+            state.weatherTodaySun = { sunrise: map[daily.time[0]].sunrise, sunset: map[daily.time[0]].sunset, min: map[daily.time[0]].min, max: map[daily.time[0]].max };
+          }
+        }
+        const hourly = json && json.hourly;
+        if (hourly && Array.isArray(hourly.time)) {
+          const hMap = {};
+          const repHours = new Set(['00', '03', '06', '09', '12', '15', '18', '21']);
+          hourly.time.forEach((dt, i) => {
+            if (typeof dt !== 'string' || !dt.includes('T')) return;
+            const [dStr, tStr] = dt.split('T');
+            const hh = tStr.slice(0, 2);
+            if (!repHours.has(hh)) return;
+            if (!hMap[dStr]) hMap[dStr] = [];
+            hMap[dStr].push({
+              hour: hh + '시',
+              temp: hourly.temperature_2m ? Math.round(hourly.temperature_2m[i]) : null,
+              code: hourly.weather_code ? hourly.weather_code[i] : 0,
+              pop: hourly.precipitation_probability ? hourly.precipitation_probability[i] : null
+            });
+          });
+          state.weatherHourly = hMap;
+        }
+        if (state.activeTab === 'schedule') renderActiveTab();
+        const wmOpen = document.getElementById('weatherModal');
+        if (wmOpen && !wmOpen.classList.contains('hidden')) renderWeatherModal();
+      } catch (e) {
+        clearTimeout(timeout);
+      }
+      fetchHarbinAirQuality();
+    }
+
+    async function fetchHarbinAirQuality() {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      try {
+        const url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=45.8038&longitude=126.5350&current=pm2_5&timezone=Asia%2FShanghai';
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeout);
+        if (!res.ok) return;
+        const json = await res.json();
+        const pm25 = json && json.current && json.current.pm2_5;
+        if (typeof pm25 === 'number') {
+          state.weatherAir = Math.round(pm25);
+          const wm = document.getElementById('weatherModal');
+          if (wm && !wm.classList.contains('hidden')) renderWeatherModal();
         }
       } catch (e) {
         clearTimeout(timeout);
       }
+    }
+
+    function getAirBadge(pm25) {
+      if (pm25 <= 15) return { label: '미세먼지 좋음', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+      if (pm25 <= 35) return { label: '미세먼지 보통', cls: 'bg-sky-100 text-sky-800 border-sky-200' };
+      if (pm25 <= 75) return { label: '미세먼지 나쁨', cls: 'bg-amber-100 text-amber-800 border-amber-200' };
+      return { label: '미세먼지 매우나쁨', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
     }
 
     function getCurrentTripDayInfo() {
@@ -1167,11 +1276,11 @@
                   <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px]">${escapeHtml(group.day)}</span>
                   <span>${escapeHtml(group.date)}</span>
                   ${state.weather ? `
-                    <span class="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-[10px] font-bold text-navy-800">
+                    <button type="button" data-open-weather="1" class="ml-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 hover:bg-sky-100 active:scale-95 border border-sky-200/80 text-[10px] font-bold text-navy-800 transition cursor-pointer">
                       <span>${getWeatherEmoji(state.weather.code)}</span>
                       <span>하얼빈 ${state.weather.temp}°C</span>
                       <span class="text-slate-400">체감 ${state.weather.feels}°C</span>
-                    </span>
+                    </button>
                   ` : ''}
                 </h2>
               </div>
@@ -1725,6 +1834,139 @@
       `;
     }
 
+    function renderWeatherModal() {
+      const body = document.getElementById('weatherModalBody');
+      if (!body) return;
+      const actualTripDays = [
+        { day: 'Day 1', label: '1/12 (화)', iso: '2027-01-12' },
+        { day: 'Day 2', label: '1/13 (수)', iso: '2027-01-13' },
+        { day: 'Day 3', label: '1/14 (목)', iso: '2027-01-14' },
+        { day: 'Day 4', label: '1/15 (금)', iso: '2027-01-15' },
+      ];
+      const dailyMap = state.weatherDaily || {};
+      const hourlyMap = state.weatherHourly || {};
+      const allDailyDates = Object.keys(dailyMap).sort();
+      const wk = ['일', '월', '화', '수', '목', '금', '토'];
+      const previewTripDays = allDailyDates.slice(1, 5).map((iso, idx) => {
+        const [yy, mm, dd] = iso.split('-').map(Number);
+        const dt = new Date(yy, mm - 1, dd);
+        return { day: `Day ${idx + 1}`, label: `${mm}/${dd} (${wk[dt.getDay()]})`, iso };
+      });
+      const tripDays = (state.weatherPreviewMode && previewTripDays.length === 4) ? previewTripDays : actualTripDays;
+      const availableCount = tripDays.filter((d) => !!dailyMap[d.iso]).length;
+
+      const sunriseIcon = `<svg class="w-3.5 h-3.5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`;
+      const sunsetIcon = `<svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`;
+      const sunLine = (state.weatherTodaySun && state.weatherTodaySun.sunrise && state.weatherTodaySun.sunset)
+        ? `<span class="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-600"><span class="inline-flex items-center gap-1">${sunriseIcon}일출 ${state.weatherTodaySun.sunrise}</span><span class="text-slate-300">·</span><span class="inline-flex items-center gap-1">${sunsetIcon}일몰 ${state.weatherTodaySun.sunset}</span></span>`
+        : '';
+      const todayRange = (state.weatherTodaySun && state.weatherTodaySun.min != null && state.weatherTodaySun.max != null)
+        ? `<span class="text-xs font-bold text-slate-600">최저 <span class="text-sky-700">${state.weatherTodaySun.min}°</span> · 최고 <span class="text-rose-600">${state.weatherTodaySun.max}°</span></span>`
+        : '';
+
+      const curBlock = state.weather ? `
+        <div class="rounded-2xl bg-sky-50/80 border border-sky-200/80 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold text-sky-800">지금 하얼빈 현재 날씨</div>
+              <div class="text-sm font-extrabold text-navy-900 mt-0.5">${getWeatherLabel(state.weather.code)}</div>
+              ${todayRange ? `<div class="mt-0.5">${todayRange}</div>` : ''}
+            </div>
+            <div class="text-right shrink-0">
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="text-2xl">${getWeatherEmoji(state.weather.code)}</span>
+                <span class="text-2xl font-extrabold text-navy-900 leading-none">${state.weather.temp}°</span>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-1">체감 ${state.weather.feels}°C</div>
+            </div>
+          </div>
+          ${(sunLine || state.weatherAir != null) ? `
+            <div class="pt-2 border-t border-sky-200/60 flex items-center justify-between gap-2 whitespace-nowrap">
+              ${sunLine || '<span></span>'}
+              ${state.weatherAir != null ? (() => {
+                const air = getAirBadge(state.weatherAir);
+                return `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${air.cls}">${air.label}</span>`;
+              })() : ''}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      const forecastBlock = availableCount > 0 ? `
+        <div class="space-y-2">
+          ${tripDays.map((d) => {
+            const f = dailyMap[d.iso];
+            if (!f) {
+              return `
+                <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-3.5 py-2.5 flex items-center justify-between text-xs text-slate-400">
+                  <div class="flex items-center gap-2">
+                    <span class="px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-600 text-[10px] font-bold">${d.day}</span>
+                    <span class="font-bold text-slate-500">${d.label}</span>
+                  </div>
+                  <span class="text-[11px] font-semibold">아직 예보 전</span>
+                </div>
+              `;
+            }
+            const hours = hourlyMap[d.iso] || [];
+            return `
+              <div class="rounded-2xl border border-slate-200 bg-white px-3.5 py-3 space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 min-w-0 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[10px] font-bold shrink-0">${d.day}</span>
+                      <span class="text-xs font-extrabold text-slate-900">${d.label}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                      <span class="text-base leading-none">${getWeatherEmoji(f.code)}</span>
+                      <span class="font-mono text-xs font-extrabold">
+                        <span class="text-sky-700">${f.min}°</span>
+                        <span class="text-slate-300 mx-0.5">/</span>
+                        <span class="text-rose-600">${f.max}°</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-[10px] whitespace-nowrap">
+                    <div class="flex items-center gap-1.5 text-slate-500">
+                      ${(f.sunrise && f.sunset) ? `<span>일출 ${f.sunrise}</span><span class="text-slate-300">·</span><span>일몰 ${f.sunset}</span>` : ''}
+                      ${f.pop != null ? `${(f.sunrise && f.sunset) ? '<span class="text-slate-300">·</span>' : ''}<span>강수 ${f.pop}%</span>` : ''}
+                    </div>
+                    <span class="font-semibold text-slate-500 shrink-0">체감 최저 ${f.feelsMin ?? f.min}°C</span>
+                  </div>
+                </div>
+                ${hours.length > 0 ? `
+                  <div class="pt-2 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    ${hours.map((h) => `
+                      <div class="shrink-0 w-[54px] rounded-xl bg-slate-50 border border-slate-100 py-1.5 px-1 text-center space-y-0.5">
+                        <div class="text-[10px] font-bold text-slate-500">${h.hour}</div>
+                        <div class="text-sm leading-none py-0.5">${getWeatherEmoji(h.code)}</div>
+                        <div class="text-[11px] font-extrabold text-slate-900 font-mono">${h.temp}°</div>
+                        ${h.pop != null ? `<div class="text-[9px] font-semibold ${h.pop >= 30 ? 'text-sky-600' : 'text-slate-400'}">${h.pop}%</div>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 px-4 py-5 text-center space-y-2.5">
+          <img src="${PENGUIN_GRAY_SRC}" alt="하얼빈 펭귄" class="w-24 h-24 mx-auto rounded-2xl grayscale opacity-80 border border-slate-200 bg-white object-contain p-1" />
+          <div class="text-sm font-extrabold text-slate-700">아직 여행 날짜 예보 전이에요</div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">출발 16일 전(12/27)부터 Day 1~4 예보가<br />이 자리에 자동으로 업데이트됩니다.</p>
+        </div>
+      `;
+
+      body.innerHTML = `
+        ${curBlock}
+        ${forecastBlock}
+        <a href="https://search.naver.com/search.naver?query=%ED%95%98%EC%96%BC%EB%B9%88+%EB%82%A0%EC%94%A8" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold transition">
+          네이버 날씨에서 자세히 보기 ↗
+        </a>
+      `;
+    }
+
     function renderFlightModal() {
       const body = document.getElementById('flightModalBody');
       if (!body) return;
@@ -1860,6 +2102,10 @@
       const splitKrw = Math.round(totalKrw / 3);
       totalOut.textContent = '₩' + totalKrw.toLocaleString('ko-KR');
       splitOut.textContent = '₩' + splitKrw.toLocaleString('ko-KR');
+      const rateAtEl = document.getElementById('rateUpdatedAt');
+      if (rateAtEl) {
+        rateAtEl.textContent = state.cnyRateUpdatedAt ? `${state.cnyRateUpdatedAt} 기준` : '';
+      }
     }
 
     function updateTabButtons() {
@@ -1974,6 +2220,16 @@
       document.getElementById('openFlightBtn').addEventListener('click', () => { renderFlightModal(); openModal('flightModal'); });
       document.getElementById('closeFlightModal').addEventListener('click', () => closeModal('flightModal'));
       document.getElementById('flightModal').addEventListener('click', (e) => { if (e.target.id === 'flightModal') closeModal('flightModal'); });
+
+      // Weather modal
+      document.getElementById('closeWeatherModal').addEventListener('click', () => closeModal('weatherModal'));
+      document.getElementById('weatherModal').addEventListener('click', (e) => { if (e.target.id === 'weatherModal') closeModal('weatherModal'); });
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-weather]')) {
+          renderWeatherModal();
+          openModal('weatherModal');
+        }
+      });
 
       // Hotel modal & copy
       document.getElementById('openHotelModalBtn').addEventListener('click', () => openModal('hotelModal'));
@@ -2185,7 +2441,11 @@
         if (krw && isFinite(krw) && krw > 50 && krw < 500) {
           const rounded = Math.round(krw);
           state.cnyRate = rounded;
+          const updDate = json.time_last_update_unix ? new Date(json.time_last_update_unix * 1000) : new Date();
+          const updStr = `${updDate.getMonth() + 1}/${updDate.getDate()}`;
+          state.cnyRateUpdatedAt = updStr;
           safeStorageSet('harbin_cny_rate', rounded);
+          safeStorageSet('harbin_cny_rate_at', updStr);
           const rateEl = document.getElementById('rateInput');
           if (rateEl) rateEl.value = rounded;
           updateCalculator();

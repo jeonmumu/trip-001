@@ -202,8 +202,8 @@
 
   <!-- Flight Info Boarding-Pass Modal -->
   <div id="flightModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] overflow-y-auto overscroll-contain shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="shrink-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
         <div>
           <div class="text-[11px] text-sky-300 font-bold">CHINA SOUTHERN · 직항 (시차 -1시간)</div>
           <h2 class="text-base font-extrabold mt-0.5">✈️ 항공편 및 공항 이동 안내</h2>
@@ -212,14 +212,14 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div id="flightModalBody" class="p-4 space-y-3"></div>
+      <div id="flightModalBody" class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3"></div>
     </div>
   </div>
 
   <!-- Hotel Quick Taxi-Card Modal -->
   <div id="hotelModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] overflow-y-auto overscroll-contain shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full max-h-[72vh] sm:max-h-[82vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="shrink-0 bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
         <div>
           <div class="text-[11px] text-sky-300 font-bold">택시 기사님께 바로 보여주세요</div>
           <h2 class="text-base font-extrabold mt-0.5">🏨 루자 네오 시 제1병원점</h2>
@@ -228,7 +228,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div class="p-4 space-y-3">
+      <div class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3">
         <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5 text-center">
           <div class="text-[11px] text-sky-300 font-bold">호텔 중문명 (고덕지도 / 디디추싱)</div>
           <div class="text-2xl font-extrabold leading-snug tracking-tight select-all">如家酒店·neo<br />(哈尔滨中央大街市第一医院店)</div>
